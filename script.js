@@ -91,27 +91,59 @@
   }).observe(hero);
 })();
 
-/* Cartelera: filtra los eventos por disciplina (data-filtro del botón = data-disciplina del evento)
-   y por precio máximo (select [data-filtro-precio] contra data-precio del evento; 0 = gratis).
-   Puede haber varias listas [data-cartelera] (p. ej. una por mes): si una queda vacía,
-   se oculta su grupo [data-grupo] completo */
+/* Cartelera: filtra los eventos por tipo (data-filtro del botón = data-disciplina del evento),
+   precio máximo (data-precio; 0 = gratis), región (data-region) y fecha (data-fechas: lista de fechas
+   "AAAA-MM-DD" separadas por espacio, o un rango "AAAA-MM-DD..AAAA-MM-DD" para muestras y festivales).
+   Si una lista [data-cartelera] queda vacía, se oculta su grupo [data-grupo] completo */
 (function () {
   const filtros = document.querySelector("#cartelera .filtros");
   const listas = document.querySelectorAll("[data-cartelera]");
   if (!filtros || !listas.length) return;
   const vacia = document.querySelector("[data-cartelera-vacia]");
   const precio = document.querySelector("[data-filtro-precio]");
+  const region = document.querySelector("[data-filtro-region]");
+  const fecha = document.querySelector("[data-filtro-fecha]");
   let disciplina = "todo";
+
+  const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const masDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  // Devuelve [desde, hasta] (texto ISO) del periodo elegido, o null si no hay filtro de fecha
+  const periodo = () => {
+    const v = fecha ? fecha.value : "";
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    if (!v) return null;
+    if (v === "hoy") return [iso(hoy), iso(hoy)];
+    if (v === "semana") return [iso(hoy), iso(masDias(hoy, 6))];
+    if (v === "fin-de-semana") {
+      const dia = hoy.getDay(); // 0 domingo … 6 sábado
+      if (dia === 0) return [iso(hoy), iso(hoy)];
+      if (dia === 6) return [iso(hoy), iso(masDias(hoy, 1))];
+      const vie = masDias(hoy, 5 - dia);
+      return [iso(vie), iso(masDias(vie, 2))];
+    }
+    if (v === "diciembre") return ["2026-12-01", "2026-12-31"];
+    if (v === "enero") return ["2027-01-01", "2027-01-31"];
+    return null;
+  };
+  const enPeriodo = (fechas, p) => {
+    if (!p) return true;
+    if (fechas.includes("..")) { const [a, b] = fechas.split(".."); return a <= p[1] && b >= p[0]; }
+    return fechas.split(" ").some((f) => f >= p[0] && f <= p[1]);
+  };
 
   const aplicar = () => {
     const tope = precio && precio.value !== "" ? Number(precio.value) : Infinity;
+    const reg = region ? region.value : "";
+    const p = periodo();
     let total = 0;
     for (const lista of listas) {
       let visibles = 0;
       for (const ev of lista.children) {
         const ver =
           (disciplina === "todo" || ev.dataset.disciplina === disciplina) &&
-          Number(ev.dataset.precio || 0) <= tope;
+          Number(ev.dataset.precio || 0) <= tope &&
+          (!reg || ev.dataset.region === reg) &&
+          enPeriodo(ev.dataset.fechas || "", p);
         ev.hidden = !ver;
         if (ver) visibles++;
       }
@@ -132,7 +164,7 @@
     disciplina = btn.dataset.filtro;
     aplicar();
   });
-  if (precio) precio.addEventListener("change", aplicar);
+  for (const sel of [precio, region, fecha]) if (sel) sel.addEventListener("change", aplicar);
 })();
 
 /* Página de suscripciones: los botones de perfil quedan deshabilitados hasta aceptar los términos */

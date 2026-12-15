@@ -1,101 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cartelera · Anómala</title>
-    <!-- Fuentes: Typekit (títulos) y Google Fonts (texto). preconnect adelanta la conexión -->
-    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://use.typekit.net/aie8ork.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link href="style.css" rel="stylesheet" />
-  </head>
-  <body>
-    <main>
-      <!--
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cartelera · Anómala</title>
+<!-- Fuentes: Typekit (títulos) y Google Fonts (texto). preconnect adelanta la conexión -->
+<link crossorigin="" href="https://use.typekit.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://use.typekit.net/aie8ork.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<main>
+<!--
         HEADER (header.php): una sola huincha, fija arriba.
         Orden: Logo · Instagram · Lupa · Cuenta · Quiénes somos · Cultura · Vida real · Temas · Cartelera · Hazte Anómala
         Móvil: logo, lupa, "Hazte Anómala" y menú desplegable (Instagram baja al menú).
         Los formatos (columna, entrevista, crónica…) ya no van en el header: identifican cada contenido y filtran en Temas.
       -->
-      <header class="mid-nav sticky-top" data-bs-theme="dark">
-        <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
-          <div class="container-fluid gap-2">
-            <a class="navbar-brand me-0" href="home-page.html" aria-label="Anómala, ir al inicio">
-              <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44.97 7.2" aria-hidden="true">
-                <path fill="#f8f8f8" d="M42.38.25h-2.67l-1.86,4.87h-1.82V.25h-2.38v4.75s-1.77-4.75-1.77-4.75h-2.68l-1.83,4.76V.25h-2.47l-1.29,2.27v-.02s-1.44-2.25-1.44-2.25h0s-2.54,0-2.54,0v.94c.52.67.84,1.52.84,2.44s-.32,1.78-.85,2.46v.98s2.56,0,2.56,0v-1.94l1.38,1.94,1.5-1.94v1.94s1.42,0,1.42,0h2.62l.32-.84h2.21l.32.83h1.71s2.4,0,2.4,0h3.61l.32-.84h2.2l.32.83h2.47l-2.59-6.81ZM29.84,4.6l.67-2.11.63,2.11h-1.31ZM40.41,4.6l.66-2.09.66,2.09h-1.32Z" />
-                <path fill="#f8f8f8" d="M11.06,2.9l-1.81-2.65h-2.04l-.08,4.68L5.35.25h-2.61L0,7.07h2.62l.32-.84h2.21l.32.83h3.93s0-2.79,0-2.79l1.85,2.79h2.18v-.91c-.57-.69-.92-1.57-.92-2.54s.34-1.85.92-2.54V.25h-2.35v2.65ZM3.38,4.6l.66-2.09.65,2.09h-1.3Z" />
-                <path fill="#a020f0" d="M19.54,1.69c-.64-1.01-1.76-1.69-3.05-1.69s-2.33.62-2.98,1.57c-.39.58-.63,1.28-.63,2.03s.23,1.45.63,2.03c.65.95,1.74,1.57,2.98,1.57s2.4-.67,3.04-1.67c.36-.56.56-1.22.56-1.93s-.21-1.36-.55-1.91" />
-              </svg>
-            </a>
-                        <a class="nav-link d-none d-lg-block ms-lg-4" href="https://www.instagram.com/anomala_org/" target="_blank" rel="noopener" aria-label="Anómala en Instagram">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
-            </a>
-            <a class="nav-link d-none d-lg-block" href="https://www.tiktok.com/@anomala.org" target="_blank" rel="noopener" aria-label="Anómala en TikTok">
-              <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z" /></svg>
-            </a>
-            <!-- Cuenta: sin sesión lleva a ingresar.html; con sesión muestra la foto o las iniciales y lleva a mi-cuenta.html:
+<header class="mid-nav sticky-top" data-bs-theme="dark">
+<nav aria-label="Navegación principal" class="navbar navbar-expand-lg">
+<div class="container-fluid gap-2">
+<a aria-label="Anómala, ir al inicio" class="navbar-brand me-0" href="home-page.html">
+<svg aria-hidden="true" class="brand-logo" viewbox="0 0 44.97 7.2" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.38.25h-2.67l-1.86,4.87h-1.82V.25h-2.38v4.75s-1.77-4.75-1.77-4.75h-2.68l-1.83,4.76V.25h-2.47l-1.29,2.27v-.02s-1.44-2.25-1.44-2.25h0s-2.54,0-2.54,0v.94c.52.67.84,1.52.84,2.44s-.32,1.78-.85,2.46v.98s2.56,0,2.56,0v-1.94l1.38,1.94,1.5-1.94v1.94s1.42,0,1.42,0h2.62l.32-.84h2.21l.32.83h1.71s2.4,0,2.4,0h3.61l.32-.84h2.2l.32.83h2.47l-2.59-6.81ZM29.84,4.6l.67-2.11.63,2.11h-1.31ZM40.41,4.6l.66-2.09.66,2.09h-1.32Z" fill="#f8f8f8"></path>
+<path d="M11.06,2.9l-1.81-2.65h-2.04l-.08,4.68L5.35.25h-2.61L0,7.07h2.62l.32-.84h2.21l.32.83h3.93s0-2.79,0-2.79l1.85,2.79h2.18v-.91c-.57-.69-.92-1.57-.92-2.54s.34-1.85.92-2.54V.25h-2.35v2.65ZM3.38,4.6l.66-2.09.65,2.09h-1.3Z" fill="#f8f8f8"></path>
+<path d="M19.54,1.69c-.64-1.01-1.76-1.69-3.05-1.69s-2.33.62-2.98,1.57c-.39.58-.63,1.28-.63,2.03s.23,1.45.63,2.03c.65.95,1.74,1.57,2.98,1.57s2.4-.67,3.04-1.67c.36-.56.56-1.22.56-1.93s-.21-1.36-.55-1.91" fill="#a020f0"></path>
+</svg>
+</a>
+<a aria-label="Anómala en Instagram" class="nav-link d-none d-lg-block ms-lg-4" href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="22"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg>
+</a>
+<a aria-label="Anómala en TikTok" class="nav-link d-none d-lg-block" href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 16 16" width="20"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"></path></svg>
+</a>
+<!-- Cuenta: sin sesión lleva a ingresar.html; con sesión muestra la foto o las iniciales y lleva a mi-cuenta.html:
                  <a class="nav-link" href="mi-cuenta.html" aria-label="Mi cuenta"><span class="avatar" style="--avatar: 30px" aria-hidden="true">CR</span></a> -->
-            <a class="nav-link ms-auto ms-lg-0" href="ingresar.html" aria-label="Ingresar a tu cuenta">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
-            </a>
-            <!-- Móvil: la lupa queda afuera del menú, siempre a la vista -->
-            <button class="nav-link d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#buscador" aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-            </button>
-            <a class="btn-hazte order-lg-last" href="suscripciones.html">Hazte Anómala</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menu-principal">
-              <!-- wp_nav_menu( 'principal' ). Cultura y Vida real son las dos grandes categorías; Secciones despliega las cinco secciones editoriales -->
-              <ul class="navbar-nav ms-lg-auto align-items-lg-center">
-                <li class="nav-item d-none d-lg-block">
-                  <button class="nav-link" type="button" data-bs-toggle="collapse" data-bs-target="#buscador" aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador">
-                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-                  </button>
-                </li>
-                <li class="nav-item"><a class="nav-link" href="quienes-somos.html">Quiénes somos</a></li>
-                <li class="nav-item"><a class="nav-link" href="eje.html">Cultura</a></li>
-                <li class="nav-item"><a class="nav-link" href="vida-real.html">Vida real</a></li>
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="secciones.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Secciones</a>
-                  <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="seccion.html">Spoiler Alert</a></li>
-                    <li><a class="dropdown-item" href="seccion.html">Coleccionistas psiquiátricos</a></li>
-                    <li><a class="dropdown-item" href="seccion.html">Nadie te pidió</a></li>
-                    <li><a class="dropdown-item" href="seccion.html">Antimanuales</a></li>
-                    <li><a class="dropdown-item" href="seccion.html">Panoramas taqui</a></li>
-                    <li><hr class="dropdown-divider" /></li>
-                    <li><a class="dropdown-item" href="secciones.html">Todas las secciones</a></li>
-                  </ul>
-                </li>
-                <li class="nav-item"><a class="nav-link" href="cartelera.html">Cartelera</a></li>
-                <li class="nav-item d-lg-none"><a class="nav-link" href="https://www.instagram.com/anomala_org/" target="_blank" rel="noopener">Instagram</a></li>
-                <li class="nav-item d-lg-none"><a class="nav-link" href="https://www.tiktok.com/@anomala.org" target="_blank" rel="noopener">TikTok</a></li>
-              </ul>
-            </div>
-          </div>
-        </nav>
-        <!-- Buscador (get_search_form): busca por título, tema y autor. El parámetro "s" es el de WordPress -->
-        <div class="collapse" id="buscador">
-          <div class="container-fluid pb-3">
-            <form class="form-fila" role="search" action="busqueda.html">
-              <label class="visually-hidden" for="buscar">Buscar</label>
-              <input id="buscar" name="s" type="search" placeholder="Busca por título, tema o autor" />
-              <button class="btn-brand" type="submit">Buscar</button>
-            </form>
-          </div>
-        </div>
-      </header>
+<a aria-label="Ingresar a tu cuenta" class="nav-link ms-auto ms-lg-0" href="ingresar.html">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+</a>
+<!-- Móvil: la lupa queda afuera del menú, siempre a la vista -->
+<button aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador" class="nav-link d-lg-none" data-bs-target="#buscador" data-bs-toggle="collapse" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+</button>
+<a class="btn-hazte order-lg-last" href="suscripciones.html">Hazte Anómala</a>
+<button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú" class="navbar-toggler" data-bs-target="#menu-principal" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="menu-principal">
+<!-- wp_nav_menu( 'principal' ). Cultura y Vida real son las dos grandes categorías; Secciones despliega las cinco secciones editoriales -->
+<ul class="navbar-nav ms-lg-auto align-items-lg-center">
+<li class="nav-item d-none d-lg-block">
+<button aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador" class="nav-link" data-bs-target="#buscador" data-bs-toggle="collapse" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+</button>
+</li>
+<li class="nav-item"><a class="nav-link" href="quienes-somos.html">Quiénes somos</a></li>
+<li class="nav-item"><a class="nav-link" href="eje.html">Cultura</a></li>
+<li class="nav-item"><a class="nav-link" href="vida-real.html">Vida real</a></li>
 
-      <!--
+<li class="nav-item"><a class="nav-link" href="cartelera.html">Cartelera</a></li>
+<li class="nav-item d-lg-none"><a class="nav-link" href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">Instagram</a></li>
+<li class="nav-item d-lg-none"><a class="nav-link" href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">TikTok</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Buscador (get_search_form): busca por título, tema y autor. El parámetro "s" es el de WordPress -->
+<div class="collapse" id="buscador">
+<div class="container-fluid pb-3">
+<form action="busqueda.html" class="form-fila" role="search">
+<label class="visually-hidden" for="buscar">Buscar</label>
+<input id="buscar" name="s" placeholder="Busca por título, tema o autor" type="search"/>
+<button class="btn-brand" type="submit">Buscar</button>
+</form>
+</div>
+</div>
+</header>
+<!--
         CARTELERA COMPLETA (en WordPress: archive-evento.php)
         · "Evento" es un tipo de contenido propio. Campos: fechas/funciones, horario, lugar, dirección, comuna, región,
           precio (0 = gratis), disciplina (taxonomía), enlace de entradas o información y "Evento de Anómala" (sí/no).
@@ -107,375 +93,920 @@
           Actividades de duración prolongada (muestras, exposiciones): el talón muestra "Hasta" + fecha de cierre.
         · Imagen: the_post_thumbnail(), recortada a 3/2 en la tarjeta. Dos tarjetas por fila desde tablet.
       -->
-      <section id="cartelera">
-        <div class="container-fluid">
-          <h1>Cartelera</h1>
-          <p class="lead">Obras, conciertos, muestras y funciones de todo Chile que nos parecen valiosas, aunque no las organicemos nosotros.</p>
-
-          <!-- Filtro por disciplina (taxonomía "disciplina"): en la maqueta lo resuelve script.js con data-filtro / data-disciplina -->
-          <div class="filtros" role="group" aria-label="Filtrar por disciplina">
-            <button type="button" class="is-active" data-filtro="todo" aria-pressed="true">Todo</button>
-            <button type="button" data-filtro="teatro" aria-pressed="false">Teatro</button>
-            <button type="button" data-filtro="musica" aria-pressed="false">Música</button>
-            <button type="button" data-filtro="artes-visuales" aria-pressed="false">Artes visuales</button>
-            <button type="button" data-filtro="cine" aria-pressed="false">Cine</button>
-            <button type="button" data-filtro="danza" aria-pressed="false">Danza</button>
-          </div>
-
-          <!--
+<section id="cartelera">
+<div class="container-fluid">
+<h1>Cartelera</h1>
+<p class="lead">Obras, conciertos, muestras, festivales y funciones de todo Chile que nos parecen valiosas, aunque no las organicemos nosotros.</p>
+<!-- Filtro por disciplina (taxonomía "disciplina"): en la maqueta lo resuelve script.js con data-filtro / data-disciplina -->
+<div aria-label="Filtrar por tipo" class="filtros" role="group">
+<button aria-pressed="true" class="is-active" data-filtro="todo" type="button">Todo</button>
+<button aria-pressed="false" data-filtro="teatro" type="button">Teatro</button>
+<button aria-pressed="false" data-filtro="artes-visuales" type="button">Artes visuales</button>
+<button aria-pressed="false" data-filtro="festivales" type="button">Festivales</button>
+<button aria-pressed="false" data-filtro="embajadas" type="button">Embajadas</button>
+<button aria-pressed="false" data-filtro="danza" type="button">Danza</button>
+</div>
+<!--
             Filtros por fecha, región/comuna y precio. En WordPress se envían como parámetros GET y se resuelven
             con WP_Query (meta_query sobre fecha y precio; taxonomía o campo para región y comuna).
             En la maqueta solo el precio filtra (script.js compara con data-precio de cada evento); fecha, región y comuna son visuales.
           -->
-          <form class="row g-3 mb-5" action="cartelera.html" data-bs-theme="dark" aria-label="Filtrar cartelera">
-            <div class="col-6 col-lg-3">
-              <label class="form-label etiqueta" for="f-fecha">Fecha</label>
-              <select class="form-select" id="f-fecha" name="fecha">
-                <option value="">Próximas fechas</option>
-                <option value="hoy">Hoy</option>
-                <option value="fin-de-semana">Este fin de semana</option>
-                <option value="mes">Este mes</option>
-                <option value="rango">Elegir rango de fechas…</option>
-              </select>
-            </div>
-            <div class="col-6 col-lg-3">
-              <label class="form-label etiqueta" for="f-region">Región</label>
-              <select class="form-select" id="f-region" name="region">
-                <option value="">Todas las regiones</option>
-                <option>Arica y Parinacota</option>
-                <option>Tarapacá</option>
-                <option>Antofagasta</option>
-                <option>Atacama</option>
-                <option>Coquimbo</option>
-                <option>Valparaíso</option>
-                <option>Metropolitana</option>
-                <option>O'Higgins</option>
-                <option>Maule</option>
-                <option>Ñuble</option>
-                <option>Biobío</option>
-                <option>La Araucanía</option>
-                <option>Los Ríos</option>
-                <option>Los Lagos</option>
-                <option>Aysén</option>
-                <option>Magallanes</option>
-              </select>
-            </div>
-            <div class="col-6 col-lg-3">
-              <!-- Las comunas dependen de la región elegida -->
-              <label class="form-label etiqueta" for="f-comuna">Comuna</label>
-              <select class="form-select" id="f-comuna" name="comuna">
-                <option value="">Todas las comunas</option>
-                <option>Santiago</option>
-                <option>Providencia</option>
-                <option>Valparaíso</option>
-                <option>Concepción</option>
-                <option>Temuco</option>
-              </select>
-            </div>
-            <div class="col-6 col-lg-3">
-              <label class="form-label etiqueta" for="f-precio">Precio</label>
-              <select class="form-select" id="f-precio" name="precio" data-filtro-precio>
-                <option value="">Cualquier precio</option>
-                <option value="0">Gratis</option>
-                <option value="5000">Hasta $5.000</option>
-                <option value="10000">Hasta $10.000</option>
-              </select>
-            </div>
-          </form>
+<form aria-label="Filtrar cartelera" class="row g-3 mb-5" data-bs-theme="dark" onsubmit="return false">
+<div class="col-12 col-md-4">
+<label class="form-label etiqueta" for="f-fecha">Fecha</label>
+<select class="form-select" data-filtro-fecha="" id="f-fecha" name="fecha">
+<option value="">Próximas fechas</option>
+<option value="hoy">Hoy</option>
+<option value="fin-de-semana">Este fin de semana</option>
+<option value="semana">Próximos 7 días</option>
+<option value="diciembre">Diciembre</option>
+<option value="enero">Enero</option>
+</select>
+</div>
+<div class="col-6 col-md-4">
+<label class="form-label etiqueta" for="f-region">Región</label>
+<select class="form-select" data-filtro-region="" id="f-region" name="region">
+<option value="">Todas las regiones</option>
+<option value="Arica y Parinacota">Arica y Parinacota</option>
+<option value="Tarapacá">Tarapacá</option>
+<option value="Antofagasta">Antofagasta</option>
+<option value="Valparaíso">Valparaíso</option>
+<option value="Metropolitana">Metropolitana</option>
+<option value="Biobío">Biobío</option>
+<option value="La Araucanía">La Araucanía</option>
+<option value="Los Ríos">Los Ríos</option>
+<option value="Los Lagos">Los Lagos</option>
+<option value="Magallanes">Magallanes</option>
+</select>
+</div>
+<div class="col-6 col-md-4">
+<label class="form-label etiqueta" for="f-precio">Precio</label>
+<select class="form-select" data-filtro-precio="" id="f-precio" name="precio">
+<option value="">Cualquier precio</option>
+<option value="0">Gratis</option>
+<option value="5000">Hasta $5.000</option>
+<option value="10000">Hasta $10.000</option>
+<option value="20000">Hasta $20.000</option>
+</select>
+</div>
+</form>
+<div class="mb-5" data-grupo="">
+<h2 class="h3">Diciembre 2026</h2>
+<div class="row row-cols-1 row-cols-md-2 g-4" data-cartelera="">
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-16..2027-01-31" data-precio="0" data-region="La Araucanía">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-cuerpos-contenidos-cristobal-busques.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Cuerpos contenidos · Cristóbal Busqués" class="entry-photo" loading="lazy" src="cartelera/cuerpos-contenidos-cristobal-busques.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-31">Hasta<b>31</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-cuerpos-contenidos-cristobal-busques.html">Cuerpos contenidos · Cristóbal Busqués</a></h3>
+<p class="entry-info mb-0"><span>Casa Varas · Temuco, La Araucanía</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-16 2026-12-17 2026-12-18 2026-12-19 2026-12-20" data-precio="9000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-el-cascanueces.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de El Cascanueces" class="entry-photo" loading="lazy" src="cartelera/el-cascanueces.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-el-cascanueces.html">El Cascanueces</a></h3>
+<p class="entry-info mb-0"><span>Teatro Nescafé de las Artes (Providencia) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-16..2027-02-07" data-precio="0" data-region="Valparaíso">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-el-juego-de-la-memoria-samy-benmayor.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de El juego de la memoria · Samy Benmayor" class="entry-photo" loading="lazy" src="cartelera/el-juego-de-la-memoria-samy-benmayor.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-02-07">Hasta<b>07</b>feb</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-el-juego-de-la-memoria-samy-benmayor.html">El juego de la memoria · Samy Benmayor</a></h3>
+<p class="entry-info mb-0"><span>Museo Palacio Vergara · Viña del Mar, Valparaíso</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2026-12-16" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-en-busca-de-otros-mundos-para-comprender-nuestro-origen.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de En busca de otros mundos para comprender nuestro origen" class="entry-photo" loading="lazy" src="cartelera/en-busca-de-otros-mundos-para-comprender-nuestro-origen.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-en-busca-de-otros-mundos-para-comprender-nuestro-origen.html">En busca de otros mundos para comprender nuestro origen</a></h3>
+<p class="entry-info mb-0"><span>Instituto Italiano de Cultura (Triana 843) · Auditorio · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2026-12-16..2026-12-17" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-guatemala-historia-color-y-tradicion.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Guatemala: Historia, Color y Tradición" class="entry-photo" loading="lazy" src="cartelera/guatemala-historia-color-y-tradicion.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Hasta<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-guatemala-historia-color-y-tradicion.html">Guatemala: Historia, Color y Tradición</a></h3>
+<p class="entry-info mb-0"><span>Café Literario Parque Bustamante (Av. Gral. Bustamante, altura 50) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2026-12-16" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-inauguracion-de-tesoros-de-monte-alban.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Inauguración de Tesoros de Monte Albán" class="entry-photo" loading="lazy" src="cartelera/inauguracion-de-tesoros-de-monte-alban.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-inauguracion-de-tesoros-de-monte-alban.html">Inauguración de Tesoros de Monte Albán</a></h3>
+<p class="entry-info mb-0"><span>Café Literario Parque Bustamante (Av. Gral. Bustamante, altura 50) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-16..2026-12-30" data-precio="0" data-region="Valparaíso">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-la-garza-blanca-carolina-aguero.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de La garza blanca · Carolina Agüero" class="entry-photo" loading="lazy" src="cartelera/la-garza-blanca-carolina-aguero.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-30">Hasta<b>30</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-la-garza-blanca-carolina-aguero.html">La garza blanca · Carolina Agüero</a></h3>
+<p class="entry-info mb-0"><span>Judas Galería · Valparaíso, Valparaíso</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-16 2026-12-17 2026-12-18 2026-12-19" data-precio="3000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-lavandas-girasoles-y-rosas-marchitas.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Lavandas, girasoles y rosas marchitas" class="entry-photo" loading="lazy" src="cartelera/lavandas-girasoles-y-rosas-marchitas.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-lavandas-girasoles-y-rosas-marchitas.html">Lavandas, girasoles y rosas marchitas</a></h3>
+<p class="entry-info mb-0"><span>Teatro Sidarte · Recoleta, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-16" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-reconstruccion-elemental-cristian-sabja.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Reconstrucción elemental · Cristian Sabja" class="entry-photo" loading="lazy" src="cartelera/reconstruccion-elemental-cristian-sabja.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-reconstruccion-elemental-cristian-sabja.html">Reconstrucción elemental · Cristian Sabja</a></h3>
+<p class="entry-info mb-0"><span>Galería Patricia Ready · Sala Arte+ · Vitacura, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2026-12-16..2027-01-29" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-tesoros-de-monte-alban.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Tesoros de Monte Albán" class="entry-photo" loading="lazy" src="cartelera/tesoros-de-monte-alban.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-29">Hasta<b>29</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-tesoros-de-monte-alban.html">Tesoros de Monte Albán</a></h3>
+<p class="entry-info mb-0"><span>Café Literario Parque Bustamante (Av. Gral. Bustamante, altura 50) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-16" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-the-shedding-joaquin-villarino.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de The Shedding · Joaquín Villarino" class="entry-photo" loading="lazy" src="cartelera/the-shedding-joaquin-villarino.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-the-shedding-joaquin-villarino.html">The Shedding · Joaquín Villarino</a></h3>
+<p class="entry-info mb-0"><span>Galería Patricia Ready · Sala Ginkgo · Vitacura, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2026-12-16..2027-03-05" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-trenes-italianos-en-chile-exposicion.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Trenes italianos en Chile · Exposición" class="entry-photo" loading="lazy" src="cartelera/trenes-italianos-en-chile-exposicion.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-03-05">Hasta<b>05</b>mar</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-trenes-italianos-en-chile-exposicion.html">Trenes italianos en Chile · Exposición</a></h3>
+<p class="entry-info mb-0"><span>Instituto Italiano de Cultura (Triana 843) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-16" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-werden-paula-anguita.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Werden · Paula Anguita" class="entry-photo" loading="lazy" src="cartelera/werden-paula-anguita.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-werden-paula-anguita.html">Werden · Paula Anguita</a></h3>
+<p class="entry-info mb-0"><span>Galería Patricia Ready · Sala Araucaria · Vitacura, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-17 2026-12-18 2026-12-19" data-precio="8800" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-el-ataud-o-lo-que-vino-despues.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de El ataúd (o lo que vino después)" class="entry-photo" loading="lazy" src="cartelera/el-ataud-o-lo-que-vino-despues.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-el-ataud-o-lo-que-vino-despues.html">El ataúd (o lo que vino después)</a></h3>
+<p class="entry-info mb-0"><span>DETUCH · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-17 2026-12-18" data-precio="15000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-galanes-vintage.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Galanes Vintage" class="entry-photo" loading="lazy" src="cartelera/galanes-vintage.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-galanes-vintage.html">Galanes Vintage</a></h3>
+<p class="entry-info mb-0"><span>Teatro Mori Recoleta · Recoleta, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2026-12-17" data-precio="15000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-la-vida-festival.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de LA VIDA Festival" class="entry-photo" loading="lazy" src="cartelera/la-vida-festival.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-la-vida-festival.html">LA VIDA Festival</a></h3>
+<p class="entry-info mb-0"><span>Club Chocolate · Recoleta, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2026-12-17..2026-12-20" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-la-furia-del-libro-de-verano.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de La Furia del Libro de Verano" class="entry-photo" loading="lazy" src="cartelera/la-furia-del-libro-de-verano.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Desde<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-la-furia-del-libro-de-verano.html">La Furia del Libro de Verano</a></h3>
+<p class="entry-info mb-0"><span>Centro Gabriela Mistral (GAM) · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-17 2026-12-18 2026-12-19 2026-12-20" data-precio="8000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-los-duendes-y-un-regalo-para-santa.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Los duendes y un regalo para Santa" class="entry-photo" loading="lazy" src="cartelera/los-duendes-y-un-regalo-para-santa.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-los-duendes-y-un-regalo-para-santa.html">Los duendes y un regalo para Santa</a></h3>
+<p class="entry-info mb-0"><span>Teatro Mori Bellavista · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-17 2026-12-18 2026-12-19" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-malas-noticias-gabriel-holzapfel.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Malas noticias · Gabriel Holzapfel" class="entry-photo" loading="lazy" src="cartelera/malas-noticias-gabriel-holzapfel.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-malas-noticias-gabriel-holzapfel.html">Malas noticias · Gabriel Holzapfel</a></h3>
+<p class="entry-info mb-0"><span>Espacio218 · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-17 2026-12-18 2026-12-19" data-precio="20000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-mejor-no-decirlo.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Mejor no decirlo" class="entry-photo" loading="lazy" src="cartelera/mejor-no-decirlo.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-mejor-no-decirlo.html">Mejor no decirlo</a></h3>
+<p class="entry-info mb-0"><span>Teatro Mori Vitacura · Vitacura, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-17 2026-12-18 2026-12-19" data-precio="5000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-shadia.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Shadia" class="entry-photo" loading="lazy" src="cartelera/shadia.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-shadia.html">Shadia</a></h3>
+<p class="entry-info mb-0"><span>Teatro Sidarte · Recoleta, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-17" data-precio="17506" data-region="Metropolitana">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-tiempo.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Tiempo" class="entry-photo" loading="lazy" src="cartelera/tiempo.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-tiempo.html">Tiempo</a></h3>
+<p class="entry-info mb-0"><span>Teatro Finis Terrae (Providencia) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-18 2026-12-19" data-precio="3000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-cascanueces-y-clarita-en-el-reino-de-los-confites.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Cascanueces y Clarita en el Reino de los Confites" class="entry-photo" loading="lazy" src="cartelera/cascanueces-y-clarita-en-el-reino-de-los-confites.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-18">Vie<b>18</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-cascanueces-y-clarita-en-el-reino-de-los-confites.html">Cascanueces y Clarita en el Reino de los Confites</a></h3>
+<p class="entry-info mb-0"><span>Teatro Municipal de Santiago · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-18" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-disputar-el-sol-conversatorio.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Disputar el Sol · Conversatorio" class="entry-photo" loading="lazy" src="cartelera/disputar-el-sol-conversatorio.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-18">Vie<b>18</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-disputar-el-sol-conversatorio.html">Disputar el Sol · Conversatorio</a></h3>
+<p class="entry-info mb-0"><span>MAC Parque Forestal · Sala Guillermo Núñez · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-18 2026-12-19 2026-12-20" data-precio="7000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-folie.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Folie" class="entry-photo" loading="lazy" src="cartelera/folie.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-18">Vie<b>18</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-folie.html">Folie</a></h3>
+<p class="entry-info mb-0"><span>Matucana 100 – Teatro Principal (Estación Central) · Estación Central, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-18 2026-12-19 2026-12-20" data-precio="9000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-gran-gala-de-ballet-cascanueces-y-otros-grandes-clasicos.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Gran Gala de Ballet: Cascanueces y otros Grandes Clásicos" class="entry-photo" loading="lazy" src="cartelera/gran-gala-de-ballet-cascanueces-y-otros-grandes-clasicos.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-18">Vie<b>18</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-gran-gala-de-ballet-cascanueces-y-otros-grandes-clasicos.html">Gran Gala de Ballet: Cascanueces y otros Grandes Clásicos</a></h3>
+<p class="entry-info mb-0"><span>Teatro Mori Parque Arauco (Las Condes) · Las Condes, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-18..2026-12-20" data-precio="0" data-region="La Araucanía">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-mercado-varas-feria-de-artes-y-oficios.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Mercado Varas · Feria de Artes y Oficios" class="entry-photo" loading="lazy" src="cartelera/mercado-varas-feria-de-artes-y-oficios.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-18">Desde<b>18</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-mercado-varas-feria-de-artes-y-oficios.html">Mercado Varas · Feria de Artes y Oficios</a></h3>
+<p class="entry-info mb-0"><span>Casa Varas · Temuco, La Araucanía</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-19" data-precio="10000" data-region="Biobío">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-ballet-la-cenicienta.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Ballet La Cenicienta" class="entry-photo" loading="lazy" src="cartelera/ballet-la-cenicienta.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-19">Sáb<b>19</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-ballet-la-cenicienta.html">Ballet La Cenicienta</a></h3>
+<p class="entry-info mb-0"><span>Teatro Biobío – Sala Principal (Concepción) · Concepción, Biobío</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2026-12-19" data-precio="0" data-region="Arica y Parinacota">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-carnaval-navideno-de-arica.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Carnaval Navideño de Arica" class="entry-photo" loading="lazy" src="cartelera/carnaval-navideno-de-arica.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-19">Sáb<b>19</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-carnaval-navideno-de-arica.html">Carnaval Navideño de Arica</a></h3>
+<p class="entry-info mb-0"><span>Paseo Las Machas · Arica, Arica y Parinacota</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="artes-visuales" data-fechas="2026-12-19" data-precio="10000" data-region="La Araucanía">
+<article class="evento" style="--d: var(--ui-info)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-chicarica-en-casa-varas.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Chicarica en Casa Varas" class="entry-photo" loading="lazy" src="cartelera/chicarica-en-casa-varas.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-19">Sáb<b>19</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-chicarica-en-casa-varas.html">Chicarica en Casa Varas</a></h3>
+<p class="entry-info mb-0"><span>Casa Varas · Temuco, La Araucanía</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-19" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-el-neuro.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de El Neuro" class="entry-photo" loading="lazy" src="cartelera/el-neuro.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-19">Sáb<b>19</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-el-neuro.html">El Neuro</a></h3>
+<p class="entry-info mb-0"><span>Teatro Viajeinmóvil · Independencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2026-12-19" data-precio="10000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-festival-alraz-summer-santiago.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Festival Alraz Summer Santiago" class="entry-photo" loading="lazy" src="cartelera/festival-alraz-summer-santiago.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-19">Sáb<b>19</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-festival-alraz-summer-santiago.html">Festival Alraz Summer Santiago</a></h3>
+<p class="entry-info mb-0"><span>Ciudad Empresarial · Huechuraba, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2026-12-19..2026-12-20" data-precio="8800" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-trading-fest-edicion-verano.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Trading Fest, edición verano" class="entry-photo" loading="lazy" src="cartelera/trading-fest-edicion-verano.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-19">Desde<b>19</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-trading-fest-edicion-verano.html">Trading Fest, edición verano</a></h3>
+<p class="entry-info mb-0"><span>Estación Mapocho · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-19" data-precio="8000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-una-serie-de-historias-improvisadas.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Una serie de historias improvisadas" class="entry-photo" loading="lazy" src="cartelera/una-serie-de-historias-improvisadas.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-19">Sáb<b>19</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-una-serie-de-historias-improvisadas.html">Una serie de historias improvisadas</a></h3>
+<p class="entry-info mb-0"><span>Teatro El Cachafaz · Ñuñoa, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-20" data-precio="12000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-elfas-de-navidad-y-la-estrella-de-los-deseos.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Elfas de Navidad y la estrella de los deseos" class="entry-photo" loading="lazy" src="cartelera/elfas-de-navidad-y-la-estrella-de-los-deseos.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-20">Dom<b>20</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-elfas-de-navidad-y-la-estrella-de-los-deseos.html">Elfas de Navidad y la estrella de los deseos</a></h3>
+<p class="entry-info mb-0"><span>Teatro Mori Vitacura · Vitacura, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-20" data-precio="10000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-fiebre-de-impro-2-a-temporada.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Fiebre de impro · 2.ª temporada" class="entry-photo" loading="lazy" src="cartelera/fiebre-de-impro-2-a-temporada.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-20">Dom<b>20</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-fiebre-de-impro-2-a-temporada.html">Fiebre de impro · 2.ª temporada</a></h3>
+<p class="entry-info mb-0"><span>Teatro El Cachafaz · Ñuñoa, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2026-12-21" data-precio="23750" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-caribe-music-fest.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Caribe Music Fest" class="entry-photo" loading="lazy" src="cartelera/caribe-music-fest.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-21">Lun<b>21</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-caribe-music-fest.html">Caribe Music Fest</a></h3>
+<p class="entry-info mb-0"><span>Santander Arena · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2026-12-21" data-precio="0" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-encuentro-con-ivan-roussin.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Encuentro con Ivan Roussin" class="entry-photo" loading="lazy" src="cartelera/encuentro-con-ivan-roussin.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-21">Lun<b>21</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-encuentro-con-ivan-roussin.html">Encuentro con Ivan Roussin</a></h3>
+<p class="entry-info mb-0"><span>Instituto Francés de Chile (Francisco Noguera 176) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-22 2026-12-23" data-precio="18400" data-region="Valparaíso">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-el-cascanueces-ballet-teatro-nescafe-de-las-artes.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de El Cascanueces – Ballet Teatro Nescafé de las Artes" class="entry-photo" loading="lazy" src="cartelera/el-cascanueces-ballet-teatro-nescafe-de-las-artes.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-22">Mar<b>22</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-el-cascanueces-ballet-teatro-nescafe-de-las-artes.html">El Cascanueces – Ballet Teatro Nescafé de las Artes</a></h3>
+<p class="entry-info mb-0"><span>Teatro Municipal de Viña del Mar · Viña del Mar, Valparaíso</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-22" data-precio="4000" data-region="Biobío">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-hedera-sin-lugar-a-dudas.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de HEDERA: Sin lugar a dudas" class="entry-photo" loading="lazy" src="cartelera/hedera-sin-lugar-a-dudas.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-22">Mar<b>22</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-hedera-sin-lugar-a-dudas.html">HEDERA: Sin lugar a dudas</a></h3>
+<p class="entry-info mb-0"><span>Teatro Biobío – Sala de Cámara (Concepción) · Concepción, Biobío</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="teatro" data-fechas="2026-12-27" data-precio="10000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-dracula-no-vivo.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Drácula «No Vivo»" class="entry-photo" loading="lazy" src="cartelera/dracula-no-vivo.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-27">Dom<b>27</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-dracula-no-vivo.html">Drácula «No Vivo»</a></h3>
+<p class="entry-info mb-0"><span>Teatro El Cachafaz · Ñuñoa, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2026-12-29" data-precio="5000" data-region="Metropolitana">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-gala-colores-de-espana-escuela-de-ballet-de-santiago.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Gala «Colores de España» – Escuela de Ballet de Santiago" class="entry-photo" loading="lazy" src="cartelera/gala-colores-de-espana-escuela-de-ballet-de-santiago.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-29">Mar<b>29</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-gala-colores-de-espana-escuela-de-ballet-de-santiago.html">Gala «Colores de España» – Escuela de Ballet de Santiago</a></h3>
+<p class="entry-info mb-0"><span>Teatro Municipal de Santiago · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+</div>
+</div>
+<div class="mb-5" data-grupo="">
+<h2 class="h3">Enero 2027</h2>
+<div class="row row-cols-1 row-cols-md-2 g-4" data-cartelera="">
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-03..2027-01-15" data-precio="0" data-region="Antofagasta">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-antof-a-mil.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Antof a Mil" class="entry-photo" loading="lazy" src="cartelera/antof-a-mil.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-03">Desde<b>03</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-antof-a-mil.html">Antof a Mil</a></h3>
+<p class="entry-info mb-0"><span>Teatro Municipal de Antofagasta, espacios públicos y otras sedes · Antofagasta, Mejillones y San Pedro de Atacama, Antofagasta</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2027-01-03" data-precio="17600" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-la-clausura-del-amor.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de La clausura del amor" class="entry-photo" loading="lazy" src="cartelera/la-clausura-del-amor.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-03">Dom<b>03</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-la-clausura-del-amor.html">La clausura del amor</a></h3>
+<p class="entry-info mb-0"><span>GAM · Sala A2 (Av. Libertador Bernardo O’Higgins 227) · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-03..2027-01-17" data-precio="0" data-region="Tarapacá">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-tarapaca-a-mil.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Tarapacá a Mil" class="entry-photo" loading="lazy" src="cartelera/tarapaca-a-mil.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-03">Desde<b>03</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-tarapaca-a-mil.html">Tarapacá a Mil</a></h3>
+<p class="entry-info mb-0"><span>Teatro Municipal de Iquique y espacios de Pica y Pozo Almonte · Iquique, Pica y Pozo Almonte, Tarapacá</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2027-01-04..2027-01-05" data-precio="11200" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-hermanas.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Hermanas" class="entry-photo" loading="lazy" src="cartelera/hermanas.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-04">Desde<b>04</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-hermanas.html">Hermanas</a></h3>
+<p class="entry-info mb-0"><span>GAM (Av. Libertador Bernardo O’Higgins 227) · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2027-01-07 2027-01-08" data-precio="15000" data-region="Biobío">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-el-cascanueces-ballet-de-santiago.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de El Cascanueces – Ballet de Santiago" class="entry-photo" loading="lazy" src="cartelera/el-cascanueces-ballet-de-santiago.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-07">Jue<b>07</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-el-cascanueces-ballet-de-santiago.html">El Cascanueces – Ballet de Santiago</a></h3>
+<p class="entry-info mb-0"><span>Teatro Biobío – Sala Principal (Concepción) · Concepción, Biobío</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-08..2027-01-10" data-precio="4400" data-region="Magallanes">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-fiesta-de-la-cerveza-de-punta-arenas.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Fiesta de la Cerveza de Punta Arenas" class="entry-photo" loading="lazy" src="cartelera/fiesta-de-la-cerveza-de-punta-arenas.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-08">Desde<b>08</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-fiesta-de-la-cerveza-de-punta-arenas.html">Fiesta de la Cerveza de Punta Arenas</a></h3>
+<p class="entry-info mb-0"><span>Gimnasio de la Confederación · Punta Arenas, Magallanes</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-09" data-precio="7800" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-tkm-fest.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de TKM Fest" class="entry-photo" loading="lazy" src="cartelera/tkm-fest.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-09">Sáb<b>09</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-tkm-fest.html">TKM Fest</a></h3>
+<p class="entry-info mb-0"><span>Parque Ciudad Empresarial · Huechuraba, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-15..2027-01-16" data-precio="20000" data-region="Los Ríos">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-in-rock-woodstock-fest.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de In Rock Woodstock Fest" class="entry-photo" loading="lazy" src="cartelera/in-rock-woodstock-fest.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-15">Desde<b>15</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-in-rock-woodstock-fest.html">In Rock Woodstock Fest</a></h3>
+<p class="entry-info mb-0"><span>Recinto In Rock Woodstock, Panguipulli (mapa en sitio oficial) · Panguipulli, Los Ríos</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2027-01-16 2027-01-17 2027-01-18" data-precio="11200" data-region="Metropolitana">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-perdon.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Perdón" class="entry-photo" loading="lazy" src="cartelera/perdon.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-16">Sáb<b>16</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-perdon.html">Perdón</a></h3>
+<p class="entry-info mb-0"><span>GAM – Sala N1 (Santiago) · Santiago, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-17" data-precio="14250" data-region="Metropolitana">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-bienvenido-verano.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Bienvenido Verano" class="entry-photo" loading="lazy" src="cartelera/bienvenido-verano.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-17">Dom<b>17</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-bienvenido-verano.html">Bienvenido Verano</a></h3>
+<p class="entry-info mb-0"><span>Arena Hipódromo Chile · Independencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="embajadas" data-fechas="2027-01-20..2027-01-23" data-precio="9600" data-region="Metropolitana">
+<article class="evento" style="--d: var(--accent)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-te-amo.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de TE AMO" class="entry-photo" loading="lazy" src="cartelera/te-amo.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-20">Desde<b>20</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-te-amo.html">TE AMO</a></h3>
+<p class="entry-info mb-0"><span>Teatro Universidad de Chile (Av. Providencia 43) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="danza" data-fechas="2027-01-21" data-precio="12000" data-region="Biobío">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-al-rojo-vivo-espectaculo-flamenco-con-musica-en-vivo.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Al rojo vivo: Espectáculo flamenco con música en vivo" class="entry-photo" loading="lazy" src="cartelera/al-rojo-vivo-espectaculo-flamenco-con-musica-en-vivo.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-21">Jue<b>21</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-al-rojo-vivo-espectaculo-flamenco-con-musica-en-vivo.html">Al rojo vivo: Espectáculo flamenco con música en vivo</a></h3>
+<p class="entry-info mb-0"><span>Teatro Biobío – Sala Principal (Concepción) · Concepción, Biobío</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-23" data-precio="11000" data-region="Antofagasta">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-antofa-beerbra.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Antofa Beerbra" class="entry-photo" loading="lazy" src="cartelera/antofa-beerbra.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-23">Sáb<b>23</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-antofa-beerbra.html">Antofa Beerbra</a></h3>
+<p class="entry-info mb-0"><span>Rancho Paraíso · Antofagasta, Antofagasta</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-23" data-precio="5500" data-region="Magallanes">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-sunrise-festival.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Sunrise Festival" class="entry-photo" loading="lazy" src="cartelera/sunrise-festival.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-23">Sáb<b>23</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-sunrise-festival.html">Sunrise Festival</a></h3>
+<p class="entry-info mb-0"><span>Club Andino · Punta Arenas, Magallanes</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-27..2027-01-30" data-precio="10000" data-region="Biobío">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-espacios-resonantes-iii.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Espacios Resonantes III" class="entry-photo" loading="lazy" src="cartelera/espacios-resonantes-iii.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-27">Desde<b>27</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-espacios-resonantes-iii.html">Espacios Resonantes III</a></h3>
+<p class="entry-info mb-0"><span>Teatro de Lota, Chiflón del Diablo, Chambeque y Silos del Puerto · Lota, Biobío</span></p>
+</div>
+</article>
+</div>
+<div class="col" data-disciplina="festivales" data-fechas="2027-01-27..2027-02-04" data-precio="18500" data-region="Los Lagos">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-semanas-musicales-de-frutillar.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Semanas Musicales de Frutillar" class="entry-photo" loading="lazy" src="cartelera/semanas-musicales-de-frutillar.webp"/>
+</div>
+<time class="evento-fecha" datetime="2027-01-27">Desde<b>27</b>ene</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-semanas-musicales-de-frutillar.html">Semanas Musicales de Frutillar</a></h3>
+<p class="entry-info mb-0"><span>Teatro del Lago · Frutillar, Los Lagos</span></p>
+</div>
+</article>
+</div>
+</div>
+</div>
+<p data-cartelera-vacia="" hidden="">No hay eventos con estos filtros. Prueba con otra fecha, región o precio.</p>
+</div>
+</section>
+<!-- Newsletter. Conectar el formulario al proveedor de correo que usen (Mailchimp, Substack, etc.) -->
+<section>
+<div class="container-fluid">
+<div class="s-rasgada">
+<div class="row g-4 align-items-center">
+<div class="col-12 col-lg-7">
+<h2>Recibe Anómala en tu correo</h2>
+<p class="mb-0">Historias, ideas y panoramas para mirar la cultura desde otros lugares.</p>
+</div>
+<div class="col-12 col-lg-5">
+<form action="newsletter-confirmar.html">
+<div class="form-fila">
+<label class="visually-hidden" for="newsletter-mail">Tu correo</label>
+<input id="newsletter-mail" placeholder="tu@correo.cl" required="" type="email"/>
+<button class="btn-dark" type="submit">Suscribirme gratis</button>
+</div>
+<div class="form-check mt-2 mb-0">
+<input class="form-check-input" id="newsletter-terminos" required="" type="checkbox"/>
+<label class="form-check-label" for="newsletter-terminos">Acepto los <a class="text-reset text-decoration-underline" href="condiciones-suscripcion.html">términos y condiciones</a> y la <a class="text-reset text-decoration-underline" href="privacidad.html">política de privacidad</a>.</label>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER (footer.php) -->
+<footer class="footer">
+<div class="container-fluid">
+<div class="row g-5">
+<div class="col-12 col-lg-3 footer-marca">
+<a aria-label="Anómala, ir al inicio" class="d-block" href="home-page.html">
+<img alt="Anómala · Intensa, dispersa, distinta" class="footer-logo" height="332" src="logo-lema.webp" width="1081"/>
+</a>
+<p>Conectamos voces, disciplinas, territorios y públicos de la cultura.</p>
+<a href="mailto:hola@anomala.org">hola@anomala.org</a>
+</div>
+<nav aria-label="Contenidos" class="col-6 col-md-4 col-lg-2 offset-lg-3">
+<h2 class="h3">Contenidos</h2>
+<ul class="tematicas">
+<li><a href="eje.html">Cultura</a></li>
+<li><a href="vida-real.html">Vida real</a></li>
+<li>Secciones</li>
+<li><a href="cartelera.html">Cartelera</a></li>
+</ul>
+</nav>
+<nav aria-label="Anómala" class="col-6 col-md-4 col-lg-2">
+<h2 class="h3">Anómala</h2>
+<ul class="tematicas">
+<li><a href="quienes-somos.html">Quiénes somos</a></li>
+<li><a href="suscripciones.html">Hazte Anómala</a></li>
 
-          <div class="mb-5" data-grupo>
-            <h2 class="h3">Octubre 2026</h2>
-            <!-- Cada evento: data-disciplina (slug) y data-precio (precio mínimo en pesos; 0 = gratis) -->
-            <div class="row row-cols-1 row-cols-md-2 g-4" data-cartelera>
-              <div class="col" data-disciplina="teatro" data-precio="6000">
-                <article class="evento" style="--d: var(--ui-highlight)">
-                  <!-- Varias funciones: el talón muestra la primera -->
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Las cosas que no dijimos" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-10-16">Vie<b>16</b>oct</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Las cosas que no dijimos</a></h3>
-                    <p class="entry-info mb-0"><span>Sala Teatro del Puente · Santiago, Metropolitana</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="artes-visuales" data-precio="0">
-                <article class="evento" style="--d: var(--ui-info)">
-                  <!-- Duración prolongada: el talón muestra la fecha de cierre -->
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1569783721854-33a99b4c0bae?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Archivo vivo: fotografía popular del sur" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-11-30">Hasta<b>30</b>nov</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Archivo vivo: fotografía popular del sur</a></h3>
-                    <p class="entry-info mb-0"><span>Galería Municipal de Arte · Concepción, Biobío</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="musica" data-precio="5000">
-                <article class="evento" style="--d: var(--ui-success)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Cumbia de cerro: noche de bandas locales" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-10-17">Sáb<b>17</b>oct</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Cumbia de cerro: noche de bandas locales</a></h3>
-                    <p class="entry-info mb-0"><span>Centro Cultural Playa Ancha · Valparaíso, Valparaíso</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="danza" data-precio="0">
-                <article class="evento" style="--d: var(--ui-highlight)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Suelo: danza contemporánea en espacio público" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-10-17">Sáb<b>17</b>oct</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Suelo: danza contemporánea en espacio público</a></h3>
-                    <p class="entry-info mb-0"><span>Plaza Colón · Antofagasta, Antofagasta</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="musica" data-precio="8000">
-                <article class="evento" style="--d: var(--ui-success)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1572887069547-4b5b4771a069?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Cuerdas del norte: guitarra y charango" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-10-18">Dom<b>18</b>oct</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Cuerdas del norte: guitarra y charango</a></h3>
-                    <p class="entry-info mb-0"><span>Teatro Municipal · La Serena, Coquimbo</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="cine" data-precio="0">
-                <article class="evento" style="--d: var(--accent)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1757085242652-f8cd4d3de889?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Ciclo de documental chileno: cuerpos y territorio" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-10-21">Mié<b>21</b>oct</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Ciclo de documental chileno: cuerpos y territorio</a></h3>
-                    <p class="entry-info mb-0"><span>Cineclub universitario · Temuco, La Araucanía</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="teatro" data-precio="4000">
-                <article class="evento" style="--d: var(--ui-highlight)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Cocina de barrio: teatro documental" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-10-22">Jue<b>22</b>oct</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Cocina de barrio: teatro documental</a></h3>
-                    <p class="entry-info mb-0"><span>Centro Cultural de Coyhaique · Coyhaique, Aysén</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="artes-visuales" data-precio="12000">
-                <article class="evento" style="--d: var(--ui-info)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1569783721854-33a99b4c0bae?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Taller abierto de grabado en madera" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-10-24">Sáb<b>24</b>oct</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Taller abierto de grabado en madera</a></h3>
-                    <p class="entry-info mb-0"><span>Casa Azul del Arte · Punta Arenas, Magallanes</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="musica" data-precio="0">
-                <article class="evento" style="--d: var(--ui-success)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Coros populares en el parque" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-10-25">Dom<b>25</b>oct</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Coros populares en el parque</a></h3>
-                    <p class="entry-info mb-0"><span>Parque O'Higgins · Santiago, Metropolitana</span></p>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="mb-5" data-grupo>
-            <h2 class="h3">Noviembre 2026</h2>
-            <div class="row row-cols-1 row-cols-md-2 g-4" data-cartelera>
-              <div class="col" data-disciplina="cine" data-precio="0">
-                <article class="evento" style="--d: var(--accent)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Cine bajo las estrellas: cortometrajes regionales" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-11-05">Jue<b>05</b>nov</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Cine bajo las estrellas: cortometrajes regionales</a></h3>
-                    <p class="entry-info mb-0"><span>Explanada del Museo Regional · Iquique, Tarapacá</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="danza" data-precio="0">
-                <article class="evento" style="--d: var(--ui-highlight)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1572887069547-4b5b4771a069?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Cueca urbana: muestra y baile abierto" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-11-08">Dom<b>08</b>nov</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Cueca urbana: muestra y baile abierto</a></h3>
-                    <p class="entry-info mb-0"><span>Mercado Puerto · Valparaíso, Valparaíso</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="teatro" data-precio="0">
-                <article class="evento" style="--d: var(--ui-highlight)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1757085242652-f8cd4d3de889?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Las voces del sur: lectura dramatizada" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-11-14">Sáb<b>14</b>nov</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Las voces del sur: lectura dramatizada</a></h3>
-                    <p class="entry-info mb-0"><span>Biblioteca Regional · Valdivia, Los Ríos</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="artes-visuales" data-precio="0">
-                <article class="evento" style="--d: var(--ui-info)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Bordados de memoria: muestra colectiva" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-11-21">Sáb<b>21</b>nov</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Bordados de memoria: muestra colectiva</a></h3>
-                    <p class="entry-info mb-0"><span>Centro Cultural de Talca · Talca, Maule</span></p>
-                  </div>
-                </article>
-              </div>
-              <div class="col" data-disciplina="musica" data-precio="15000">
-                <article class="evento" style="--d: var(--ui-success)">
-                  <a class="stretched-link" href="single-evento.html" tabindex="-1" aria-hidden="true" data-cubre></a>
-                  <div class="entry-img">
-                    <img class="entry-photo" src="https://images.unsplash.com/photo-1569783721854-33a99b4c0bae?auto=format&fit=crop&w=900&h=600&q=70" alt="Afiche de Jazz en el sótano: cuarteto en vivo" loading="lazy" />
-                  </div>
-                  <time class="evento-fecha" datetime="2026-11-28">Sáb<b>28</b>nov</time>
-                  <div class="entry-content">
-                    <h3><a class="text-reset" href="single-evento.html">Jazz en el sótano: cuarteto en vivo</a></h3>
-                    <p class="entry-info mb-0"><span>Club de jazz del barrio Italia · Providencia, Metropolitana</span></p>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <p data-cartelera-vacia hidden>No hay eventos con estos filtros en las próximas semanas.</p>
-        </div>
-      </section>
-
-      <!-- Newsletter. Conectar el formulario al proveedor de correo que usen (Mailchimp, Substack, etc.) -->
-      <section>
-        <div class="container-fluid">
-          <div class="s-rasgada">
-            <div class="row g-4 align-items-center">
-              <div class="col-12 col-lg-7">
-                <h2>Recibe Anómala en tu correo</h2>
-                <p class="mb-0">Historias, ideas y panoramas para mirar la cultura desde otros lugares.</p>
-              </div>
-              <div class="col-12 col-lg-5">
-                <form action="newsletter-confirmar.html">
-                  <div class="form-fila">
-                    <label class="visually-hidden" for="newsletter-mail">Tu correo</label>
-                    <input id="newsletter-mail" type="email" placeholder="tu@correo.cl" required />
-                    <button class="btn-dark" type="submit">Suscribirme gratis</button>
-                  </div>
-                  <div class="form-check mt-2 mb-0">
-                    <input class="form-check-input" type="checkbox" id="newsletter-terminos" required />
-                    <label class="form-check-label" for="newsletter-terminos">Acepto los <a class="text-reset text-decoration-underline" href="condiciones-suscripcion.html">términos y condiciones</a> y la <a class="text-reset text-decoration-underline" href="privacidad.html">política de privacidad</a>.</label>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- FOOTER (footer.php) -->
-      <footer class="footer">
-        <div class="container-fluid">
-          <div class="row g-5">
-            <div class="col-12 col-lg-3 footer-marca">
-              <a class="d-block" href="home-page.html" aria-label="Anómala, ir al inicio">
-                <img class="footer-logo" src="logo-lema.webp" alt="Anómala · Intensa, dispersa, distinta" width="1081" height="332" />
-              </a>
-              <p>Conectamos voces, disciplinas, territorios y públicos de la cultura.</p>
-              <a href="mailto:hola@anomala.org">hola@anomala.org</a>
-            </div>
-            <nav class="col-6 col-md-4 col-lg-2 offset-lg-3" aria-label="Contenidos">
-              <h2 class="h3">Contenidos</h2>
-              <ul class="tematicas">
-                <li><a href="eje.html">Cultura</a></li>
-                <li><a href="vida-real.html">Vida real</a></li>
-                <li><a href="secciones.html">Secciones</a></li>
-                <li><a href="cartelera.html">Cartelera</a></li>
-              </ul>
-            </nav>
-            <nav class="col-6 col-md-4 col-lg-2" aria-label="Anómala">
-              <h2 class="h3">Anómala</h2>
-              <ul class="tematicas">
-                <li><a href="quienes-somos.html">Quiénes somos</a></li>
-                <li><a href="suscripciones.html">Hazte Anómala</a></li>
-                <li><a href="page.html">Transparencia</a></li>
-                <li><a href="mi-cuenta.html">Mi cuenta</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-              </ul>
-            </nav>
-            <nav class="col-6 col-md-4 col-lg-2" aria-label="Síguenos">
-              <h2 class="h3">Síguenos</h2>
-              <!-- LinkedIn: completar con la URL de la página cuando el cliente la cree -->
-              <ul class="tematicas">
-                <li><a href="https://www.instagram.com/anomala_org/" target="_blank" rel="noopener">Instagram</a></li>
-                <li><a href="https://www.tiktok.com/@anomala.org" target="_blank" rel="noopener">Tiktok</a></li>
-                <li><a href="https://www.youtube.com/channel/UCpAfP8lTuHONUhcDJenCBBA" target="_blank" rel="noopener">Youtube</a></li>
-                <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
-              </ul>
-            </nav>
-          </div>
-          <div class="entry-info border-top pt-3 mt-5">
-            <span>© 2026 Anómala</span>
-            <span><a href="privacidad.html">Privacidad</a> · <a href="condiciones-suscripcion.html">Condiciones de suscripción</a> · <a href="normas-participacion.html">Normas de participación</a> · <a href="#">Créditos</a></span>
-            <span>Desarrollado por <a href="https://maggiore.cl" target="_blank" rel="noopener">Maggiore</a></span>
-          </div>
-        </div>
-      </footer>
-    </main>
-
-    <!--
+<li><a href="mi-cuenta.html">Mi cuenta</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+</nav>
+<nav aria-label="Síguenos" class="col-6 col-md-4 col-lg-2">
+<h2 class="h3">Síguenos</h2>
+<!-- LinkedIn: completar con la URL de la página cuando el cliente la cree -->
+<ul class="tematicas">
+<li><a href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">Instagram</a></li>
+<li><a href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">Tiktok</a></li>
+<li><a href="https://www.youtube.com/channel/UCpAfP8lTuHONUhcDJenCBBA" rel="noopener" target="_blank">Youtube</a></li>
+<li><a href="https://www.linkedin.com/" rel="noopener" target="_blank">LinkedIn</a></li>
+</ul>
+</nav>
+</div>
+<div class="entry-info border-top pt-3 mt-5">
+<span>© 2026 Anómala</span>
+<span><a href="privacidad.html">Privacidad</a> · <a href="condiciones-suscripcion.html">Condiciones de suscripción</a> · <a href="normas-participacion.html">Normas de participación</a> · <a href="#">Créditos</a></span>
+<span>Desarrollado por <a href="https://maggiore.cl" rel="noopener" target="_blank">Maggiore</a></span>
+</div>
+</div>
+</footer>
+</main>
+<!--
       AVISO DE COOKIES. En WordPress lo pone un plugin de consentimiento (Complianz, CookieYes…), que además
       bloquea la analítica hasta que se acepta: por defecto no se carga nada que no sea necesario.
       En la maqueta, script.js lo muestra si no hay elección guardada y la recuerda en localStorage.
     -->
-    <div class="position-fixed bottom-0 start-0 end-0 py-3 border-top" style="z-index: 1030; background: var(--bg-deep)" role="region" aria-label="Aviso de cookies" data-cookies hidden>
-      <div class="container-fluid d-flex flex-wrap align-items-center gap-3">
-        <p class="mb-0 me-auto">Usamos cookies propias y de analítica para saber qué se lee y mejorar el sitio. <a href="privacidad.html">Política de privacidad</a>.</p>
-        <div class="d-flex flex-wrap gap-2">
-          <button class="btn-dark border" type="button" data-cookies-opcion="necesarias">Solo necesarias</button>
-          <button class="btn-brand" type="button" data-cookies-opcion="todas">Aceptar</button>
-        </div>
-      </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+<div aria-label="Aviso de cookies" class="position-fixed bottom-0 start-0 end-0 py-3 border-top" data-cookies="" hidden="" role="region" style="z-index: 1030; background: var(--bg-deep)">
+<div class="container-fluid d-flex flex-wrap align-items-center gap-3">
+<p class="mb-0 me-auto">Usamos cookies propias y de analítica para saber qué se lee y mejorar el sitio. <a href="privacidad.html">Política de privacidad</a>.</p>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn-dark border" data-cookies-opcion="necesarias" type="button">Solo necesarias</button>
+<button class="btn-brand" data-cookies-opcion="todas" type="button">Aceptar</button>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
 </html>

@@ -1592,3 +1592,84 @@ padding: 0.5em 2.2em 0.45em 0.6em;
 .titulo-cinta:has(a:focus-visible) {
   color: var(--ui-highlight);
 }
+
+/* ---------- Quiénes somos: «¿Qué es Anómala?» ----------
+   Título en Oswald, mayúsculas, como la gráfica «Prefiero ser Anómala».
+   La cruz y el zigzag son los elementos de marca (CRUZ 3 y ZIGZAG 1) en rosa eléctrico. */
+.qs {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(80px, 12vw, 180px) 0 clamp(60px, 8vw, 120px);
+}
+.qs-cruz,
+.qs-zigzag {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+.qs-cruz {
+  width: clamp(130px, 18vw, 300px);
+  top: clamp(-40px, -2vw, -10px);
+  left: clamp(-50px, -2vw, -10px);
+  transform: rotate(-8deg);
+}
+.qs-zigzag {
+  width: clamp(140px, 20vw, 360px);
+  top: clamp(200px, 22vw, 360px);
+  right: clamp(-30px, 2vw, 60px);
+}
+.qs-titulo {
+  position: relative;
+  font-family: "Oswald", var(--font-title);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: clamp(48px, 9vw, 140px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin: 0 auto clamp(40px, 5vw, 72px);
+}
+.qs-nombre {
+  color: var(--ui-highlight);
+}
+.qs-texto {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: var(--md);
+  line-height: 1.6;
+}
+.qs-texto p {
+  margin-bottom: 1.4em;
+}
+.qs-cierre {
+  font-family: "Oswald", var(--font-title);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: var(--xl);
+  line-height: 1.2;
+  color: var(--ui-highlight);
+  margin: 2em 0 0 !important;
+}
+@media (max-width: 767.98px) {
+  .qs-zigzag { top: auto; bottom: 20px; right: -40px; opacity: 0.8; }
+  .qs-texto { font-size: var(--sm); }
+}
+/* Título en dos líneas: «Qué es» en Oswald y debajo el logo (círculo en rosa, como «Prefiero ser Anómala») */
+.qs-linea {
+  display: block;
+  margin-bottom: 0.12em;
+}
+.qs-logo {
+  display: block;
+  width: min(92%, 980px);
+  height: auto;
+  margin: 0 auto;
+}
+.qs-zigzag { top: clamp(300px, 44vw, 660px); }
+@media (max-width: 767.98px) { .qs-zigzag { top: auto; } }
+/* Logo del título un 30% más chico (antes min(92%, 980px)) */
+.qs-logo { width: min(65%, 686px); }
+@media (max-width: 767.98px) { .qs-logo { width: 80%; } }
+@media (max-width: 767.98px) { .qs-cruz { width: 90px; top: -20px; left: -30px; } }

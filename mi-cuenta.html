@@ -1,373 +1,348 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mi cuenta · Anómala</title>
-    <!-- Fuentes: Typekit (títulos) y Google Fonts (texto). preconnect adelanta la conexión -->
-    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://use.typekit.net/aie8ork.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link href="style.css" rel="stylesheet" />
-  </head>
-  <body>
-    <main>
-      <!--
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Mi cuenta · Anómala</title>
+<!-- Fuentes: Typekit (títulos) y Google Fonts (texto). preconnect adelanta la conexión -->
+<link crossorigin="" href="https://use.typekit.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://use.typekit.net/aie8ork.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<main>
+<!--
         HEADER (header.php): una sola huincha, fija arriba.
         Orden: Logo · Instagram · Lupa · Cuenta · Quiénes somos · Cultura · Vida real · Temas · Cartelera · Hazte Anómala
         Móvil: logo, lupa, "Hazte Anómala" y menú desplegable (Instagram baja al menú).
         Los formatos (columna, entrevista, crónica…) ya no van en el header: identifican cada contenido y filtran en Temas.
       -->
-      <header class="mid-nav sticky-top" data-bs-theme="dark">
-        <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
-          <div class="container-fluid gap-2">
-            <a class="navbar-brand me-0" href="home-page.html" aria-label="Anómala, ir al inicio">
-              <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44.97 7.2" aria-hidden="true">
-                <path fill="#f8f8f8" d="M42.38.25h-2.67l-1.86,4.87h-1.82V.25h-2.38v4.75s-1.77-4.75-1.77-4.75h-2.68l-1.83,4.76V.25h-2.47l-1.29,2.27v-.02s-1.44-2.25-1.44-2.25h0s-2.54,0-2.54,0v.94c.52.67.84,1.52.84,2.44s-.32,1.78-.85,2.46v.98s2.56,0,2.56,0v-1.94l1.38,1.94,1.5-1.94v1.94s1.42,0,1.42,0h2.62l.32-.84h2.21l.32.83h1.71s2.4,0,2.4,0h3.61l.32-.84h2.2l.32.83h2.47l-2.59-6.81ZM29.84,4.6l.67-2.11.63,2.11h-1.31ZM40.41,4.6l.66-2.09.66,2.09h-1.32Z" />
-                <path fill="#f8f8f8" d="M11.06,2.9l-1.81-2.65h-2.04l-.08,4.68L5.35.25h-2.61L0,7.07h2.62l.32-.84h2.21l.32.83h3.93s0-2.79,0-2.79l1.85,2.79h2.18v-.91c-.57-.69-.92-1.57-.92-2.54s.34-1.85.92-2.54V.25h-2.35v2.65ZM3.38,4.6l.66-2.09.65,2.09h-1.3Z" />
-                <path fill="#a020f0" d="M19.54,1.69c-.64-1.01-1.76-1.69-3.05-1.69s-2.33.62-2.98,1.57c-.39.58-.63,1.28-.63,2.03s.23,1.45.63,2.03c.65.95,1.74,1.57,2.98,1.57s2.4-.67,3.04-1.67c.36-.56.56-1.22.56-1.93s-.21-1.36-.55-1.91" />
-              </svg>
-            </a>
-                        <a class="nav-link d-none d-lg-block ms-lg-4" href="https://www.instagram.com/anomala_org/" target="_blank" rel="noopener" aria-label="Anómala en Instagram">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
-            </a>
-            <a class="nav-link d-none d-lg-block" href="https://www.tiktok.com/@anomala.org" target="_blank" rel="noopener" aria-label="Anómala en TikTok">
-              <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z" /></svg>
-            </a>
-            <!-- Cuenta: sin sesión lleva a ingresar.html; con sesión muestra la foto o las iniciales y lleva a mi-cuenta.html:
+<header class="mid-nav sticky-top" data-bs-theme="dark">
+<nav aria-label="Navegación principal" class="navbar navbar-expand-lg">
+<div class="container-fluid gap-2">
+<a aria-label="Anómala, ir al inicio" class="navbar-brand me-0" href="home-page.html">
+<svg aria-hidden="true" class="brand-logo" viewbox="0 0 44.97 7.2" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.38.25h-2.67l-1.86,4.87h-1.82V.25h-2.38v4.75s-1.77-4.75-1.77-4.75h-2.68l-1.83,4.76V.25h-2.47l-1.29,2.27v-.02s-1.44-2.25-1.44-2.25h0s-2.54,0-2.54,0v.94c.52.67.84,1.52.84,2.44s-.32,1.78-.85,2.46v.98s2.56,0,2.56,0v-1.94l1.38,1.94,1.5-1.94v1.94s1.42,0,1.42,0h2.62l.32-.84h2.21l.32.83h1.71s2.4,0,2.4,0h3.61l.32-.84h2.2l.32.83h2.47l-2.59-6.81ZM29.84,4.6l.67-2.11.63,2.11h-1.31ZM40.41,4.6l.66-2.09.66,2.09h-1.32Z" fill="#f8f8f8"></path>
+<path d="M11.06,2.9l-1.81-2.65h-2.04l-.08,4.68L5.35.25h-2.61L0,7.07h2.62l.32-.84h2.21l.32.83h3.93s0-2.79,0-2.79l1.85,2.79h2.18v-.91c-.57-.69-.92-1.57-.92-2.54s.34-1.85.92-2.54V.25h-2.35v2.65ZM3.38,4.6l.66-2.09.65,2.09h-1.3Z" fill="#f8f8f8"></path>
+<path d="M19.54,1.69c-.64-1.01-1.76-1.69-3.05-1.69s-2.33.62-2.98,1.57c-.39.58-.63,1.28-.63,2.03s.23,1.45.63,2.03c.65.95,1.74,1.57,2.98,1.57s2.4-.67,3.04-1.67c.36-.56.56-1.22.56-1.93s-.21-1.36-.55-1.91" fill="#a020f0"></path>
+</svg>
+</a>
+<a aria-label="Anómala en Instagram" class="nav-link d-none d-lg-block ms-lg-4" href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="22"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg>
+</a>
+<a aria-label="Anómala en TikTok" class="nav-link d-none d-lg-block" href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 16 16" width="20"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"></path></svg>
+</a>
+<!-- Cuenta: sin sesión lleva a ingresar.html; con sesión muestra la foto o las iniciales y lleva a mi-cuenta.html:
                  <a class="nav-link" href="mi-cuenta.html" aria-label="Mi cuenta"><span class="avatar" style="--avatar: 30px" aria-hidden="true">CR</span></a> -->
-            <a class="nav-link ms-auto ms-lg-0" href="ingresar.html" aria-label="Ingresar a tu cuenta">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
-            </a>
-            <!-- Móvil: la lupa queda afuera del menú, siempre a la vista -->
-            <button class="nav-link d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#buscador" aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-            </button>
-            <a class="btn-hazte order-lg-last" href="suscripciones.html">Hazte Anómala</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menu-principal">
-              <!-- wp_nav_menu( 'principal' ). Cultura y Vida real son las dos grandes categorías; Secciones despliega las cinco secciones editoriales -->
-              <ul class="navbar-nav ms-lg-auto align-items-lg-center">
-                <li class="nav-item d-none d-lg-block">
-                  <button class="nav-link" type="button" data-bs-toggle="collapse" data-bs-target="#buscador" aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador">
-                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-                  </button>
-                </li>
-                <li class="nav-item"><a class="nav-link" href="quienes-somos.html">Quiénes somos</a></li>
-                <li class="nav-item"><a class="nav-link" href="eje.html">Cultura</a></li>
-                <li class="nav-item"><a class="nav-link" href="vida-real.html">Vida real</a></li>
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="secciones.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Secciones</a>
-                  <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="seccion.html">Spoiler Alert</a></li>
-                    <li><a class="dropdown-item" href="seccion.html">Coleccionistas psiquiátricos</a></li>
-                    <li><a class="dropdown-item" href="seccion.html">Nadie te pidió</a></li>
-                    <li><a class="dropdown-item" href="seccion.html">Antimanuales</a></li>
-                    <li><a class="dropdown-item" href="seccion.html">Panoramas taqui</a></li>
-                    <li><hr class="dropdown-divider" /></li>
-                    <li><a class="dropdown-item" href="secciones.html">Todas las secciones</a></li>
-                  </ul>
-                </li>
-                <li class="nav-item"><a class="nav-link" href="cartelera.html">Cartelera</a></li>
-                <li class="nav-item d-lg-none"><a class="nav-link" href="https://www.instagram.com/anomala_org/" target="_blank" rel="noopener">Instagram</a></li>
-                <li class="nav-item d-lg-none"><a class="nav-link" href="https://www.tiktok.com/@anomala.org" target="_blank" rel="noopener">TikTok</a></li>
-              </ul>
-            </div>
-          </div>
-        </nav>
-        <!-- Buscador (get_search_form): busca por título, tema y autor. El parámetro "s" es el de WordPress -->
-        <div class="collapse" id="buscador">
-          <div class="container-fluid pb-3">
-            <form class="form-fila" role="search" action="busqueda.html">
-              <label class="visually-hidden" for="buscar">Buscar</label>
-              <input id="buscar" name="s" type="search" placeholder="Busca por título, tema o autor" />
-              <button class="btn-brand" type="submit">Buscar</button>
-            </form>
-          </div>
-        </div>
-      </header>
+<a aria-label="Ingresar a tu cuenta" class="nav-link ms-auto ms-lg-0" href="ingresar.html">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+</a>
+<!-- Móvil: la lupa queda afuera del menú, siempre a la vista -->
+<button aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador" class="nav-link d-lg-none" data-bs-target="#buscador" data-bs-toggle="collapse" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+</button>
+<a class="btn-hazte order-lg-last" href="suscripciones.html">Hazte Anómala</a>
+<button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú" class="navbar-toggler" data-bs-target="#menu-principal" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="menu-principal">
+<!-- wp_nav_menu( 'principal' ). Cultura y Vida real son las dos grandes categorías; Secciones despliega las cinco secciones editoriales -->
+<ul class="navbar-nav ms-lg-auto align-items-lg-center">
+<li class="nav-item d-none d-lg-block">
+<button aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador" class="nav-link" data-bs-target="#buscador" data-bs-toggle="collapse" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+</button>
+</li>
+<li class="nav-item"><a class="nav-link" href="quienes-somos.html">Quiénes somos</a></li>
+<li class="nav-item"><a class="nav-link" href="eje.html">Cultura</a></li>
+<li class="nav-item"><a class="nav-link" href="vida-real.html">Vida real</a></li>
 
-      <!--
+<li class="nav-item"><a class="nav-link" href="cartelera.html">Cartelera</a></li>
+<li class="nav-item d-lg-none"><a class="nav-link" href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">Instagram</a></li>
+<li class="nav-item d-lg-none"><a class="nav-link" href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">TikTok</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Buscador (get_search_form): busca por título, tema y autor. El parámetro "s" es el de WordPress -->
+<div class="collapse" id="buscador">
+<div class="container-fluid pb-3">
+<form action="busqueda.html" class="form-fila" role="search">
+<label class="visually-hidden" for="buscar">Buscar</label>
+<input id="buscar" name="s" placeholder="Busca por título, tema o autor" type="search"/>
+<button class="btn-brand" type="submit">Buscar</button>
+</form>
+</div>
+</div>
+</header>
+<!--
         MI CUENTA (en WordPress: plantilla "mi cuenta" del plugin de cuentas, solo con sesión iniciada).
         Plan, estado, cobros y pagos vienen de la pasarela (Flow o Mercado Pago) vía nuestra integración.
         Secciones: Perfil · Suscripción · Pagos · Newsletter · Seguridad.
       -->
-      <section class="pt-5">
-        <div class="container-fluid">
-          <div class="d-flex align-items-center gap-3 mb-4">
-            <span class="avatar" style="--avatar: 64px" aria-hidden="true">CR</span>
-            <div>
-              <h1 class="mb-0">Mi cuenta</h1>
-              <p class="mb-0 c-muted">camila.r · Britney Spears</p>
-            </div>
-          </div>
-          <div class="row g-5">
-            <!-- Índice de secciones: en escritorio queda fijo a la izquierda -->
-            <nav class="col-12 col-lg-3" aria-label="Secciones de mi cuenta">
-              <ul class="tematicas sticky-lg-top" style="top: 120px">
-                <li><a href="#perfil">Perfil</a></li>
-                <li><a href="#suscripcion">Suscripción</a></li>
-                <li><a href="#invitaciones">Invitaciones</a></li>
-                <li><a href="#pagos">Pagos</a></li>
-                <li><a href="#newsletter-preferencias">Newsletter</a></li>
-                <li><a href="#seguridad">Seguridad</a></li>
-              </ul>
-            </nav>
-            <div class="col-12 col-lg-9 vstack gap-4">
-
-              <!--
+<section class="pt-5">
+<div class="container-fluid">
+<div class="d-flex align-items-center gap-3 mb-4">
+<span aria-hidden="true" class="avatar" style="--avatar: 64px">CR</span>
+<div>
+<h1 class="mb-0">Mi cuenta</h1>
+<p class="mb-0 c-muted">camila.r · Britney Spears</p>
+</div>
+</div>
+<div class="row g-5">
+<!-- Índice de secciones: en escritorio queda fijo a la izquierda -->
+<nav aria-label="Secciones de mi cuenta" class="col-12 col-lg-3">
+<ul class="tematicas sticky-lg-top" style="top: 120px">
+<li><a href="#perfil">Perfil</a></li>
+<li><a href="#suscripcion">Suscripción</a></li>
+<li><a href="#invitaciones">Invitaciones</a></li>
+<li><a href="#pagos">Pagos</a></li>
+<li><a href="#newsletter-preferencias">Newsletter</a></li>
+<li><a href="#seguridad">Seguridad</a></li>
+</ul>
+</nav>
+<div class="col-12 col-lg-9 vstack gap-4">
+<!--
                 PERFIL: lo que se ve junto a tus comentarios. Foto con un plugin de avatar local (o un campo propio);
                 si no hay foto, se muestran las iniciales. El nombre público es el display_name de WordPress:
                 se modera y solo puede cambiarse cada cierto tiempo para evitar suplantaciones.
               -->
-              <div class="border p-4" id="perfil">
-                <h2 class="h3">Perfil</h2>
-                <form onsubmit="return false">
-                  <div class="d-flex flex-wrap align-items-center gap-4 mb-4">
-                    <span class="avatar" style="--avatar: 96px" aria-hidden="true">CR</span>
-                    <div>
-                      <label class="form-label" for="perfil-foto">Foto</label>
-                      <input class="form-control" id="perfil-foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="perfil-foto-ayuda" />
-                      <div class="form-text c-muted" id="perfil-foto-ayuda">Opcional. JPG, PNG o WebP, idealmente cuadrada, hasta 2 MB. Si no subes una, mostramos tus iniciales.</div>
-                    </div>
-                  </div>
-                  <div class="row g-3">
-                    <div class="col-12 col-md-6">
-                      <label class="form-label" for="perfil-nombre">Nombre público</label>
-                      <input class="form-control" id="perfil-nombre" type="text" value="camila.r" autocomplete="nickname" aria-describedby="perfil-nombre-ayuda" />
-                      <div class="form-text c-muted" id="perfil-nombre-ayuda">Aparece en tus comentarios. Puedes cambiarlo una vez cada 30 días.</div>
-                    </div>
-                    <div class="col-12">
-                      <label class="form-label" for="perfil-bio">Sobre ti <span class="c-muted">(opcional)</span></label>
-                      <textarea class="form-control" id="perfil-bio" rows="2" maxlength="160">Gestora cultural en Valparaíso.</textarea>
-                    </div>
-                  </div>
-                  <button class="btn-brand mt-3" type="submit">Guardar perfil</button>
-                </form>
-              </div>
-
-              <!-- SUSCRIPCIÓN: la alerta de cobro fallido solo aparece si el último cobro no se pudo procesar (aquí, de ejemplo) -->
-              <div class="border p-4" id="suscripcion">
-                <h2 class="h3">Suscripción</h2>
-                <div class="alert alert-danger" role="alert" data-bs-theme="dark">
-                  <strong>No pudimos procesar tu último pago.</strong> Volveremos a intentarlo en los próximos días. Revisa o actualiza tu medio de pago para no perder los beneficios de tu plan.
+<div class="border p-4" id="perfil">
+<h2 class="h3">Perfil</h2>
+<form onsubmit="return false">
+<div class="d-flex flex-wrap align-items-center gap-4 mb-4">
+<span aria-hidden="true" class="avatar" style="--avatar: 96px">CR</span>
+<div>
+<label class="form-label" for="perfil-foto">Foto</label>
+<input accept="image/jpeg,image/png,image/webp" aria-describedby="perfil-foto-ayuda" class="form-control" id="perfil-foto" type="file"/>
+<div class="form-text c-muted" id="perfil-foto-ayuda">Opcional. JPG, PNG o WebP, idealmente cuadrada, hasta 2 MB. Si no subes una, mostramos tus iniciales.</div>
+</div>
+</div>
+<div class="row g-3">
+<div class="col-12 col-md-6">
+<label class="form-label" for="perfil-nombre">Nombre público</label>
+<input aria-describedby="perfil-nombre-ayuda" autocomplete="nickname" class="form-control" id="perfil-nombre" type="text" value="camila.r"/>
+<div class="form-text c-muted" id="perfil-nombre-ayuda">Aparece en tus comentarios. Puedes cambiarlo una vez cada 30 días.</div>
+</div>
+<div class="col-12">
+<label class="form-label" for="perfil-bio">Sobre ti <span class="c-muted">(opcional)</span></label>
+<textarea class="form-control" id="perfil-bio" maxlength="160" rows="2">Gestora cultural en Valparaíso.</textarea>
+</div>
+</div>
+<button class="btn-brand mt-3" type="submit">Guardar perfil</button>
+</form>
+</div>
+<!-- SUSCRIPCIÓN: la alerta de cobro fallido solo aparece si el último cobro no se pudo procesar (aquí, de ejemplo) -->
+<div class="border p-4" id="suscripcion">
+<h2 class="h3">Suscripción</h2>
+<div class="alert alert-danger" data-bs-theme="dark" role="alert">
+<strong>No pudimos procesar tu último pago.</strong> Volveremos a intentarlo en los próximos días. Revisa o actualiza tu medio de pago para no perder los beneficios de tu plan.
                 </div>
-                <span class="etiqueta">Plan actual</span>
-                <p class="h3">Britney Spears <span class="c-lime">· Activa</span></p>
-                <dl class="row mb-4">
-                  <dt class="col-6 col-md-4 fw-normal c-muted">Monto</dt>
-                  <dd class="col-6 col-md-8">$3.000 CLP mensuales</dd>
-                  <dt class="col-6 col-md-4 fw-normal c-muted">Próximo cobro</dt>
-                  <dd class="col-6 col-md-8">15/11/26</dd>
-                  <dt class="col-6 col-md-4 fw-normal c-muted">Medio de pago</dt>
-                  <!-- Actualizar: lleva a la página de la pasarela para inscribir otra tarjeta -->
-                  <dd class="col-6 col-md-8">Tarjeta terminada en 4821 · <a href="#">Actualizar</a></dd>
-                </dl>
-                <div class="d-flex flex-wrap gap-2">
-                  <a class="btn-brand" href="suscripciones.html">Cambiar de plan</a>
-                  <!-- Cancelar: pide confirmación; la suscripción sigue activa hasta el fin del período pagado -->
-                  <button class="btn-dark border" type="button" data-bs-toggle="collapse" data-bs-target="#cancelar-confirmar" aria-expanded="false" aria-controls="cancelar-confirmar">Cancelar suscripción</button>
-                </div>
-                <!--
+<span class="etiqueta">Plan actual</span>
+<p class="h3">Britney Spears <span class="c-lime">· Activa</span></p>
+<dl class="row mb-4">
+<dt class="col-6 col-md-4 fw-normal c-muted">Monto</dt>
+<dd class="col-6 col-md-8">$3.000 CLP mensuales</dd>
+<dt class="col-6 col-md-4 fw-normal c-muted">Próximo cobro</dt>
+<dd class="col-6 col-md-8">15/11/26</dd>
+<dt class="col-6 col-md-4 fw-normal c-muted">Medio de pago</dt>
+<!-- Actualizar: lleva a la página de la pasarela para inscribir otra tarjeta -->
+<dd class="col-6 col-md-8">Tarjeta terminada en 4821 · <a href="#">Actualizar</a></dd>
+</dl>
+<div class="d-flex flex-wrap gap-2">
+<a class="btn-brand" href="suscripciones.html">Cambiar de plan</a>
+<!-- Cancelar: pide confirmación; la suscripción sigue activa hasta el fin del período pagado -->
+<button aria-controls="cancelar-confirmar" aria-expanded="false" class="btn-dark border" data-bs-target="#cancelar-confirmar" data-bs-toggle="collapse" type="button">Cancelar suscripción</button>
+</div>
+<!--
                   CONFIRMAR CANCELACIÓN. Al confirmar, el plugin cancela la renovación (no hay más cobros), la suscripción
                   sigue activa hasta el fin del período pagado y luego la cuenta pasa a Keanu Reeves.
                   Se envía el correo "Cancelaste tu suscripción" (correos.html). El motivo es opcional y solo se usa para estadísticas.
                 -->
-                <div class="collapse" id="cancelar-confirmar">
-                  <form class="border p-4 mt-4" onsubmit="return false">
-                    <h3>¿Quieres cancelar tu suscripción?</h3>
-                    <p>No haremos más cobros. Seguirás con Britney Spears hasta el <b>15/11/26</b>; después, tu cuenta pasa a Keanu Reeves: sigues recibiendo el newsletter, pero ya no podrás leer ni escribir comentarios.</p>
-                    <label class="form-label" for="cancelar-motivo">¿Nos cuentas por qué? <span class="c-muted">(opcional)</span></label>
-                    <select class="form-select" id="cancelar-motivo">
-                      <option value="">Prefiero no decirlo</option>
-                      <option>Es mucho dinero para mí ahora</option>
-                      <option>No uso los comentarios</option>
-                      <option>Tuve problemas con el pago</option>
-                      <option>Otro motivo</option>
-                    </select>
-                    <div class="d-flex flex-wrap gap-2 mt-3">
-                      <button class="btn-pink" type="submit">Sí, cancelar</button>
-                      <button class="btn-dark border" type="button" data-bs-toggle="collapse" data-bs-target="#cancelar-confirmar">Mantener mi suscripción</button>
-                    </div>
-                  </form>
-                </div>
-                <!-- Ya cancelada, en lugar de "Activa" se muestra "Activa hasta el 15/11/26", y el botón cambia a "Reactivar suscripción" -->
-                <p class="entry-info mt-3 mb-0"><a href="condiciones-suscripcion.html">Condiciones de suscripción</a></p>
-              </div>
-
-              <!--
+<div class="collapse" id="cancelar-confirmar">
+<form class="border p-4 mt-4" onsubmit="return false">
+<h3>¿Quieres cancelar tu suscripción?</h3>
+<p>No haremos más cobros. Seguirás con Britney Spears hasta el <b>15/11/26</b>; después, tu cuenta pasa a Keanu Reeves: sigues recibiendo el newsletter, pero ya no podrás leer ni escribir comentarios.</p>
+<label class="form-label" for="cancelar-motivo">¿Nos cuentas por qué? <span class="c-muted">(opcional)</span></label>
+<select class="form-select" id="cancelar-motivo">
+<option value="">Prefiero no decirlo</option>
+<option>Es mucho dinero para mí ahora</option>
+<option>No uso los comentarios</option>
+<option>Tuve problemas con el pago</option>
+<option>Otro motivo</option>
+</select>
+<div class="d-flex flex-wrap gap-2 mt-3">
+<button class="btn-pink" type="submit">Sí, cancelar</button>
+<button class="btn-dark border" data-bs-target="#cancelar-confirmar" data-bs-toggle="collapse" type="button">Mantener mi suscripción</button>
+</div>
+</form>
+</div>
+<!-- Ya cancelada, en lugar de "Activa" se muestra "Activa hasta el 15/11/26", y el botón cambia a "Reactivar suscripción" -->
+<p class="entry-info mt-3 mb-0"><a href="condiciones-suscripcion.html">Condiciones de suscripción</a></p>
+</div>
+<!--
                 INVITACIONES (solo perfil Quentin Tarantino o superior): eventos de Anómala con inscripción abierta (tipo Evento con
                 "Evento de Anómala" = sí y fecha futura). El enlace de inscripción solo se imprime para quien tiene
                 Quentin Tarantino activo; por eso no se publica en la ficha del evento.
                 Con Britney Spears o Keanu Reeves, en lugar de la lista va solo el párrafo de "Otro estado".
                 SOLO MAQUETA: esta cuenta es Britney Spears, pero se muestra la vista Quentin Tarantino para ver cómo queda.
               -->
-              <div class="border p-4" id="invitaciones">
-                <h2 class="h3">Invitaciones</h2>
-                <p class="etiqueta">Vista con el perfil Quentin Tarantino</p>
-                <p class="c-muted">Eventos de Anómala sin costo para ti. La invitación es personal, con inscripción previa y sujeta a aforo.</p>
-                <ul class="tematicas">
-                  <li>
-                    <div class="entry-info w-100 my-0 fs-6">
-                      <span><a href="single-evento.html">Las voces del sur: lectura dramatizada</a><br />Sáb 14 nov · 19:00 · Valdivia · inscripciones hasta el 10/11</span>
-                      <a href="#" target="_blank" rel="noopener">Inscribirme</a>
-                    </div>
-                  </li>
-                  <li>
-                    <div class="entry-info w-100 my-0 fs-6">
-                      <span><a href="single-evento.html">Conversatorio: escribir desde regiones</a><br />Jue 3 dic · 19:30 · Santiago · inscripciones desde el 15/11</span>
-                      <span class="c-muted">Pronto</span>
-                    </div>
-                  </li>
-                </ul>
-                <p class="entry-info mb-0">Tu cupo queda asegurado cuando recibes la confirmación de la inscripción.</p>
+<div class="border p-4" id="invitaciones">
+<h2 class="h3">Invitaciones</h2>
+<p class="etiqueta">Vista con el perfil Quentin Tarantino</p>
+<p class="c-muted">Eventos de Anómala sin costo para ti. La invitación es personal, con inscripción previa y sujeta a aforo.</p>
+<ul class="tematicas">
+<li>
+<div class="entry-info w-100 my-0 fs-6">
+<span><a href="cartelera.html">Las voces del sur: lectura dramatizada</a><br/>Sáb 14 nov · 19:00 · Valdivia · inscripciones hasta el 10/11</span>
+<a href="#" rel="noopener" target="_blank">Inscribirme</a>
+</div>
+</li>
+<li>
+<div class="entry-info w-100 my-0 fs-6">
+<span><a href="cartelera.html">Conversatorio: escribir desde regiones</a><br/>Jue 3 dic · 19:30 · Santiago · inscripciones desde el 15/11</span>
+<span class="c-muted">Pronto</span>
+</div>
+</li>
+</ul>
+<p class="entry-info mb-0">Tu cupo queda asegurado cuando recibes la confirmación de la inscripción.</p>
+<div class="border-top pt-3 mt-4">
+<p class="etiqueta mb-2">Otro estado · con Britney Spears o Keanu Reeves</p>
+<p class="mb-0">Las invitaciones a eventos de Anómala forman parte del perfil Quentin Tarantino. <a href="suscripciones.html">Conoce los perfiles</a>.</p>
+</div>
+</div>
+<!-- PAGOS: historial de cobros de la suscripción y aportes únicos (datos de la pasarela) -->
+<div class="border p-4" id="pagos">
+<h2 class="h3">Pagos</h2>
+<ul class="tematicas">
+<li><div class="entry-info w-100 my-0 fs-6"><span>15/10/26 · Suscripción Britney Spears · $3.000</span><span><span class="c-lime">Pagado</span> · <a href="#">Boleta</a></span></div></li>
+<li><div class="entry-info w-100 my-0 fs-6"><span>02/10/26 · Aporte único · $10.000</span><span><span class="c-lime">Pagado</span> · <a href="#">Comprobante</a></span></div></li>
+<li><div class="entry-info w-100 my-0 fs-6"><span>15/09/26 · Suscripción Britney Spears · $3.000</span><span><span class="c-lime">Pagado</span> · <a href="#">Boleta</a></span></div></li>
+<li><div class="entry-info w-100 my-0 fs-6"><span>15/08/26 · Suscripción Britney Spears · $3.000</span><span class="c-pink">Rechazado · reintentado</span></div></li>
+</ul>
+</div>
+<!-- NEWSLETTER: preferencias sincronizadas con el servicio de correo (Brevo, Mailchimp…) -->
+<div class="border p-4" id="newsletter-preferencias">
+<h2 class="h3">Newsletter</h2>
+<form onsubmit="return false">
+<div class="form-check">
+<input checked="" class="form-check-input" id="pref-semanal" type="checkbox"/>
+<label class="form-check-label" for="pref-semanal">Resumen semanal de publicaciones</label>
+</div>
+<div class="form-check">
+<input checked="" class="form-check-input" id="pref-cartelera" type="checkbox"/>
+<label class="form-check-label" for="pref-cartelera">Cartelera y eventos</label>
+</div>
+<div class="form-check">
+<input class="form-check-input" id="pref-invitaciones" type="checkbox"/>
+<label class="form-check-label" for="pref-invitaciones">Avisos de invitaciones a eventos de Anómala</label>
+</div>
+<!-- Este aviso no es del newsletter: lo envía WordPress (metadato del usuario), ver correos.html -->
+<div class="form-check">
+<input checked="" class="form-check-input" id="pref-respuestas" type="checkbox"/>
+<label class="form-check-label" for="pref-respuestas">Avisarme cuando respondan mis comentarios</label>
+</div>
+<button class="btn-brand mt-3" type="submit">Guardar preferencias</button>
+</form>
+</div>
+<!-- SEGURIDAD: cambiar correo o contraseña (piden la contraseña actual) y cerrar sesión (wp_logout_url) -->
+<div class="border p-4" id="seguridad">
+<h2 class="h3">Seguridad</h2>
+<form onsubmit="return false">
+<div class="row g-3">
+<div class="col-12 col-md-6">
+<label class="form-label" for="seg-correo">Correo</label>
+<input autocomplete="email" class="form-control" id="seg-correo" type="email" value="camila@correo.cl"/>
+</div>
+<div class="col-12 col-md-6">
+<label class="form-label" for="seg-actual">Contraseña actual</label>
+<input autocomplete="current-password" class="form-control" id="seg-actual" type="password"/>
+</div>
+<div class="col-12 col-md-6">
+<label class="form-label" for="seg-nueva">Contraseña nueva</label>
+<input autocomplete="new-password" class="form-control" id="seg-nueva" minlength="8" type="password"/>
+</div>
+</div>
+<div class="d-flex flex-wrap gap-2 mt-3">
+<button class="btn-brand" type="submit">Guardar cambios</button>
+<a class="btn-dark border" href="home-page.html">Cerrar sesión</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER (footer.php) -->
+<footer class="footer">
+<div class="container-fluid">
+<div class="row g-5">
+<div class="col-12 col-lg-3 footer-marca">
+<a aria-label="Anómala, ir al inicio" class="d-block" href="home-page.html">
+<img alt="Anómala · Intensa, dispersa, distinta" class="footer-logo" height="332" src="logo-lema.webp" width="1081"/>
+</a>
+<p>Conectamos voces, disciplinas, territorios y públicos de la cultura.</p>
+<a href="mailto:hola@anomala.org">hola@anomala.org</a>
+</div>
+<nav aria-label="Contenidos" class="col-6 col-md-4 col-lg-2 offset-lg-3">
+<h2 class="h3">Contenidos</h2>
+<ul class="tematicas">
+<li><a href="eje.html">Cultura</a></li>
+<li><a href="vida-real.html">Vida real</a></li>
+<li>Secciones</li>
+<li><a href="cartelera.html">Cartelera</a></li>
+</ul>
+</nav>
+<nav aria-label="Anómala" class="col-6 col-md-4 col-lg-2">
+<h2 class="h3">Anómala</h2>
+<ul class="tematicas">
+<li><a href="quienes-somos.html">Quiénes somos</a></li>
+<li><a href="suscripciones.html">Hazte Anómala</a></li>
 
-                <div class="border-top pt-3 mt-4">
-                  <p class="etiqueta mb-2">Otro estado · con Britney Spears o Keanu Reeves</p>
-                  <p class="mb-0">Las invitaciones a eventos de Anómala forman parte del perfil Quentin Tarantino. <a href="suscripciones.html">Conoce los perfiles</a>.</p>
-                </div>
-              </div>
-
-              <!-- PAGOS: historial de cobros de la suscripción y aportes únicos (datos de la pasarela) -->
-              <div class="border p-4" id="pagos">
-                <h2 class="h3">Pagos</h2>
-                <ul class="tematicas">
-                  <li><div class="entry-info w-100 my-0 fs-6"><span>15/10/26 · Suscripción Britney Spears · $3.000</span><span><span class="c-lime">Pagado</span> · <a href="#">Boleta</a></span></div></li>
-                  <li><div class="entry-info w-100 my-0 fs-6"><span>02/10/26 · Aporte único · $10.000</span><span><span class="c-lime">Pagado</span> · <a href="#">Comprobante</a></span></div></li>
-                  <li><div class="entry-info w-100 my-0 fs-6"><span>15/09/26 · Suscripción Britney Spears · $3.000</span><span><span class="c-lime">Pagado</span> · <a href="#">Boleta</a></span></div></li>
-                  <li><div class="entry-info w-100 my-0 fs-6"><span>15/08/26 · Suscripción Britney Spears · $3.000</span><span class="c-pink">Rechazado · reintentado</span></div></li>
-                </ul>
-              </div>
-
-              <!-- NEWSLETTER: preferencias sincronizadas con el servicio de correo (Brevo, Mailchimp…) -->
-              <div class="border p-4" id="newsletter-preferencias">
-                <h2 class="h3">Newsletter</h2>
-                <form onsubmit="return false">
-                  <div class="form-check">
-                    <input class="form-check-input" id="pref-semanal" type="checkbox" checked />
-                    <label class="form-check-label" for="pref-semanal">Resumen semanal de publicaciones</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" id="pref-cartelera" type="checkbox" checked />
-                    <label class="form-check-label" for="pref-cartelera">Cartelera y eventos</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" id="pref-invitaciones" type="checkbox" />
-                    <label class="form-check-label" for="pref-invitaciones">Avisos de invitaciones a eventos de Anómala</label>
-                  </div>
-                  <!-- Este aviso no es del newsletter: lo envía WordPress (metadato del usuario), ver correos.html -->
-                  <div class="form-check">
-                    <input class="form-check-input" id="pref-respuestas" type="checkbox" checked />
-                    <label class="form-check-label" for="pref-respuestas">Avisarme cuando respondan mis comentarios</label>
-                  </div>
-                  <button class="btn-brand mt-3" type="submit">Guardar preferencias</button>
-                </form>
-              </div>
-
-              <!-- SEGURIDAD: cambiar correo o contraseña (piden la contraseña actual) y cerrar sesión (wp_logout_url) -->
-              <div class="border p-4" id="seguridad">
-                <h2 class="h3">Seguridad</h2>
-                <form onsubmit="return false">
-                  <div class="row g-3">
-                    <div class="col-12 col-md-6">
-                      <label class="form-label" for="seg-correo">Correo</label>
-                      <input class="form-control" id="seg-correo" type="email" value="camila@correo.cl" autocomplete="email" />
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label class="form-label" for="seg-actual">Contraseña actual</label>
-                      <input class="form-control" id="seg-actual" type="password" autocomplete="current-password" />
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label class="form-label" for="seg-nueva">Contraseña nueva</label>
-                      <input class="form-control" id="seg-nueva" type="password" autocomplete="new-password" minlength="8" />
-                    </div>
-                  </div>
-                  <div class="d-flex flex-wrap gap-2 mt-3">
-                    <button class="btn-brand" type="submit">Guardar cambios</button>
-                    <a class="btn-dark border" href="home-page.html">Cerrar sesión</a>
-                  </div>
-                </form>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- FOOTER (footer.php) -->
-      <footer class="footer">
-        <div class="container-fluid">
-          <div class="row g-5">
-            <div class="col-12 col-lg-3 footer-marca">
-              <a class="d-block" href="home-page.html" aria-label="Anómala, ir al inicio">
-                <img class="footer-logo" src="logo-lema.webp" alt="Anómala · Intensa, dispersa, distinta" width="1081" height="332" />
-              </a>
-              <p>Conectamos voces, disciplinas, territorios y públicos de la cultura.</p>
-              <a href="mailto:hola@anomala.org">hola@anomala.org</a>
-            </div>
-            <nav class="col-6 col-md-4 col-lg-2 offset-lg-3" aria-label="Contenidos">
-              <h2 class="h3">Contenidos</h2>
-              <ul class="tematicas">
-                <li><a href="eje.html">Cultura</a></li>
-                <li><a href="vida-real.html">Vida real</a></li>
-                <li><a href="secciones.html">Secciones</a></li>
-                <li><a href="cartelera.html">Cartelera</a></li>
-              </ul>
-            </nav>
-            <nav class="col-6 col-md-4 col-lg-2" aria-label="Anómala">
-              <h2 class="h3">Anómala</h2>
-              <ul class="tematicas">
-                <li><a href="quienes-somos.html">Quiénes somos</a></li>
-                <li><a href="suscripciones.html">Hazte Anómala</a></li>
-                <li><a href="page.html">Transparencia</a></li>
-                <li><a href="mi-cuenta.html">Mi cuenta</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-              </ul>
-            </nav>
-            <nav class="col-6 col-md-4 col-lg-2" aria-label="Síguenos">
-              <h2 class="h3">Síguenos</h2>
-              <!-- LinkedIn: completar con la URL de la página cuando el cliente la cree -->
-              <ul class="tematicas">
-                <li><a href="https://www.instagram.com/anomala_org/" target="_blank" rel="noopener">Instagram</a></li>
-                <li><a href="https://www.tiktok.com/@anomala.org" target="_blank" rel="noopener">Tiktok</a></li>
-                <li><a href="https://www.youtube.com/channel/UCpAfP8lTuHONUhcDJenCBBA" target="_blank" rel="noopener">Youtube</a></li>
-                <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
-              </ul>
-            </nav>
-          </div>
-          <div class="entry-info border-top pt-3 mt-5">
-            <span>© 2026 Anómala</span>
-            <span><a href="privacidad.html">Privacidad</a> · <a href="condiciones-suscripcion.html">Condiciones de suscripción</a> · <a href="normas-participacion.html">Normas de participación</a> · <a href="#">Créditos</a></span>
-            <span>Desarrollado por <a href="https://maggiore.cl" target="_blank" rel="noopener">Maggiore</a></span>
-          </div>
-        </div>
-      </footer>
-    </main>
-
-    <!--
+<li><a href="mi-cuenta.html">Mi cuenta</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+</nav>
+<nav aria-label="Síguenos" class="col-6 col-md-4 col-lg-2">
+<h2 class="h3">Síguenos</h2>
+<!-- LinkedIn: completar con la URL de la página cuando el cliente la cree -->
+<ul class="tematicas">
+<li><a href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">Instagram</a></li>
+<li><a href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">Tiktok</a></li>
+<li><a href="https://www.youtube.com/channel/UCpAfP8lTuHONUhcDJenCBBA" rel="noopener" target="_blank">Youtube</a></li>
+<li><a href="https://www.linkedin.com/" rel="noopener" target="_blank">LinkedIn</a></li>
+</ul>
+</nav>
+</div>
+<div class="entry-info border-top pt-3 mt-5">
+<span>© 2026 Anómala</span>
+<span><a href="privacidad.html">Privacidad</a> · <a href="condiciones-suscripcion.html">Condiciones de suscripción</a> · <a href="normas-participacion.html">Normas de participación</a> · <a href="#">Créditos</a></span>
+<span>Desarrollado por <a href="https://maggiore.cl" rel="noopener" target="_blank">Maggiore</a></span>
+</div>
+</div>
+</footer>
+</main>
+<!--
       AVISO DE COOKIES. En WordPress lo pone un plugin de consentimiento (Complianz, CookieYes…), que además
       bloquea la analítica hasta que se acepta: por defecto no se carga nada que no sea necesario.
       En la maqueta, script.js lo muestra si no hay elección guardada y la recuerda en localStorage.
     -->
-    <div class="position-fixed bottom-0 start-0 end-0 py-3 border-top" style="z-index: 1030; background: var(--bg-deep)" role="region" aria-label="Aviso de cookies" data-cookies hidden>
-      <div class="container-fluid d-flex flex-wrap align-items-center gap-3">
-        <p class="mb-0 me-auto">Usamos cookies propias y de analítica para saber qué se lee y mejorar el sitio. <a href="privacidad.html">Política de privacidad</a>.</p>
-        <div class="d-flex flex-wrap gap-2">
-          <button class="btn-dark border" type="button" data-cookies-opcion="necesarias">Solo necesarias</button>
-          <button class="btn-brand" type="button" data-cookies-opcion="todas">Aceptar</button>
-        </div>
-      </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+<div aria-label="Aviso de cookies" class="position-fixed bottom-0 start-0 end-0 py-3 border-top" data-cookies="" hidden="" role="region" style="z-index: 1030; background: var(--bg-deep)">
+<div class="container-fluid d-flex flex-wrap align-items-center gap-3">
+<p class="mb-0 me-auto">Usamos cookies propias y de analítica para saber qué se lee y mejorar el sitio. <a href="privacidad.html">Política de privacidad</a>.</p>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn-dark border" data-cookies-opcion="necesarias" type="button">Solo necesarias</button>
+<button class="btn-brand" data-cookies-opcion="todas" type="button">Aceptar</button>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
 </html>

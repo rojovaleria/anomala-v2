@@ -1,297 +1,725 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Anómala · Índice de la maqueta</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  </head>
-  <body>
-    <!-- Índice de la maqueta: solo para navegar. Estilo neutro de Bootstrap, sin el CSS del sitio. -->
-    <main class="container py-5">
-      <h1 class="h3 mb-1">Maqueta Anómala</h1>
-      <p class="text-body-secondary mb-4">Índice de páginas. Dentro de cada página, los menús y enlaces también funcionan.</p>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Anómala · Intensa, dispersa, distinta</title>
+<!-- Fuentes: Typekit (títulos) y Google Fonts (texto). preconnect adelanta la conexión -->
+<link crossorigin="" href="https://use.typekit.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://use.typekit.net/aie8ork.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<main>
+<!--
+        HEADER (header.php): una sola huincha, fija arriba.
+        Orden: Logo · Instagram · Lupa · Cuenta · Quiénes somos · Cultura · Vida real · Temas · Cartelera · Hazte Anómala
+        Móvil: logo, lupa, "Hazte Anómala" y menú desplegable (Instagram baja al menú).
+        Los formatos (columna, entrevista, crónica…) ya no van en el header: identifican cada contenido y filtran en Temas.
+      -->
+<header class="mid-nav sticky-top" data-bs-theme="dark">
+<nav aria-label="Navegación principal" class="navbar navbar-expand-lg">
+<div class="container-fluid gap-2">
+<a aria-label="Anómala, ir al inicio" class="navbar-brand me-0" href="home-page.html">
+<svg aria-hidden="true" class="brand-logo" viewbox="0 0 44.97 7.2" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.38.25h-2.67l-1.86,4.87h-1.82V.25h-2.38v4.75s-1.77-4.75-1.77-4.75h-2.68l-1.83,4.76V.25h-2.47l-1.29,2.27v-.02s-1.44-2.25-1.44-2.25h0s-2.54,0-2.54,0v.94c.52.67.84,1.52.84,2.44s-.32,1.78-.85,2.46v.98s2.56,0,2.56,0v-1.94l1.38,1.94,1.5-1.94v1.94s1.42,0,1.42,0h2.62l.32-.84h2.21l.32.83h1.71s2.4,0,2.4,0h3.61l.32-.84h2.2l.32.83h2.47l-2.59-6.81ZM29.84,4.6l.67-2.11.63,2.11h-1.31ZM40.41,4.6l.66-2.09.66,2.09h-1.32Z" fill="#f8f8f8"></path>
+<path d="M11.06,2.9l-1.81-2.65h-2.04l-.08,4.68L5.35.25h-2.61L0,7.07h2.62l.32-.84h2.21l.32.83h3.93s0-2.79,0-2.79l1.85,2.79h2.18v-.91c-.57-.69-.92-1.57-.92-2.54s.34-1.85.92-2.54V.25h-2.35v2.65ZM3.38,4.6l.66-2.09.65,2.09h-1.3Z" fill="#f8f8f8"></path>
+<path d="M19.54,1.69c-.64-1.01-1.76-1.69-3.05-1.69s-2.33.62-2.98,1.57c-.39.58-.63,1.28-.63,2.03s.23,1.45.63,2.03c.65.95,1.74,1.57,2.98,1.57s2.4-.67,3.04-1.67c.36-.56.56-1.22.56-1.93s-.21-1.36-.55-1.91" fill="#a020f0"></path>
+</svg>
+</a>
+<a aria-label="Anómala en Instagram" class="nav-link d-none d-lg-block ms-lg-4" href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="22"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle></svg>
+</a>
+<a aria-label="Anómala en TikTok" class="nav-link d-none d-lg-block" href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 16 16" width="20"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"></path></svg>
+</a>
+<!-- Cuenta: sin sesión lleva a ingresar.html; con sesión muestra la foto o las iniciales y lleva a mi-cuenta.html:
+                 <a class="nav-link" href="mi-cuenta.html" aria-label="Mi cuenta"><span class="avatar" style="--avatar: 30px" aria-hidden="true">CR</span></a> -->
+<a aria-label="Ingresar a tu cuenta" class="nav-link ms-auto ms-lg-0" href="ingresar.html">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+</a>
+<!-- Móvil: la lupa queda afuera del menú, siempre a la vista -->
+<button aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador" class="nav-link d-lg-none" data-bs-target="#buscador" data-bs-toggle="collapse" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+</button>
+<a class="btn-hazte order-lg-last" href="suscripciones.html">Hazte Anómala</a>
+<button aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú" class="navbar-toggler" data-bs-target="#menu-principal" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="menu-principal">
+<!-- wp_nav_menu( 'principal' ). Cultura y Vida real son las dos grandes categorías; Secciones despliega las cinco secciones editoriales -->
+<ul class="navbar-nav ms-lg-auto align-items-lg-center">
+<li class="nav-item d-none d-lg-block">
+<button aria-controls="buscador" aria-expanded="false" aria-label="Abrir buscador" class="nav-link" data-bs-target="#buscador" data-bs-toggle="collapse" type="button">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+</button>
+</li>
+<li class="nav-item"><a class="nav-link" href="quienes-somos.html">Quiénes somos</a></li>
+<li class="nav-item"><a class="nav-link" href="eje.html">Cultura</a></li>
+<li class="nav-item"><a class="nav-link" href="vida-real.html">Vida real</a></li>
 
-      <div class="table-responsive">
-        <table class="table table-hover align-middle">
-          <thead>
-            <tr>
-              <th scope="col">Sección</th>
-              <th scope="col">Página</th>
-              <th scope="col">Qué muestra</th>
-              <th scope="col">Plantilla WordPress</th>
-            </tr>
-          </thead>
-          <tbody>
-          <tr>
-            <td class="text-body-secondary">Portada</td>
-            <td><a href="home-page.html">Home</a></td>
-            <td>Destacados, recientes, lo más leído, cartelera, newsletter y quiénes somos.</td>
-            <td><code>front-page.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary">Listados</td>
-            <td><a href="publicaciones.html">Publicaciones</a></td>
-            <td>Todas las notas con filtros por formato y medio, paginación y barra lateral.</td>
-            <td><code>archive.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="eje.html">Macrocategoría: Cultura</a></td>
-            <td>Disciplinas artísticas, creación e industrias culturales, con filtros por formato y medio.</td>
-            <td><code>category.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="vida-real.html">Macrocategoría: Vida real</a></td>
-            <td>Vida cotidiana y su relación con la cultura. Misma plantilla que Cultura, con su propio color.</td>
-            <td><code>category.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="temas.html">Temas</a></td>
-            <td>Exploración por formato, medio y la lista completa de temas y disciplinas.</td>
-            <td><code>page-temas.php</code> (<code>get_terms</code>)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="tema.html">Archivo de tema</a></td>
-            <td>Ejemplo con «Teatro»: publicaciones del tema con filtros por formato y medio, paginación y otros temas.</td>
-            <td><code>tag.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="secciones.html">Índice de secciones</a></td>
-            <td>Las secciones (con nombre propio y entregas): imagen, nombre, lema, resumen y cantidad de entregas.</td>
-            <td><code>page-secciones.php</code> (<code>get_terms( 'seccion' )</code>)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="seccion.html">Archivo de sección</a></td>
-            <td>Ejemplo con «Spoiler Alert!»: lema, descripción, entregas y otras secciones.</td>
-            <td><code>taxonomy-seccion.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="cartelera.html">Cartelera completa</a></td>
-            <td>Eventos externos agrupados por mes, con filtro por disciplina.</td>
-            <td><code>archive-evento.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-evento.html">Evento</a></td>
-            <td>Ficha de un evento de la cartelera: imagen, datos y enlace al organizador.</td>
-            <td><code>single-evento.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="autor.html">Autor</a></td>
-            <td>Ficha del autor y sus publicaciones (ejemplo: Isabel Agurto).</td>
-            <td><code>author.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="autores.html">Índice de autores</a></td>
-            <td>Voces de Anómala: fichas de todas las firmas con filtro por disciplina y su último contenido.</td>
-            <td><code>page-autores.php</code> (<code>get_users</code>)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="busqueda.html">Búsqueda</a></td>
-            <td>Resultados (ejemplo: «Agurto») y, debajo, una búsqueda sin resultados.</td>
-            <td><code>search.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary">Artículos</td>
-            <td><a href="single.html">Reportaje</a></td>
-            <td>Spoiler Alert!: el Dune de Jodorowsky. Artículo estándar con autor, comentarios y relacionadas. La conversación muestra también reportar un comentario, comentario en revisión, comentarios cerrados y cuenta bloqueada.</td>
-            <td><code>single.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-entrevista.html">Entrevista</a></td>
-            <td>Nadie te pidió que escribieras: Romina Pistolas. Entrevista en video con perfil de la persona entrevistada.</td>
-            <td><code>single.php (Entrevista)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-columna.html">Columna</a></td>
-            <td>La cultura cambia (Juan Carlos Silva). Firma junto al título, sin imagen principal.</td>
-            <td><code>single.php (Columna)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-ensayo.html">Ensayo fotográfico</a></td>
-            <td>Coleccionistas psiquiátricos: imágenes en secuencia con texto de perfil, sin barra lateral. Admite también bloques de audio y video.</td>
-            <td><code>single.php (Ensayo)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-entrevista-orlandini.html">Entrevista: ¿De quién es la música?</a></td>
-            <td>Entrevista en video a Luis Orlandini.</td>
-            <td><code>single.php (Entrevista)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-cronica.html">Crónica: Anti-Manual del buen espectador</a></td>
-            <td>Crónica escrita. Misma plantilla que el reportaje.</td>
-            <td><code>single.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-columna-boxeo.html">Columna: Boxeo en Chile y Club México</a></td>
-            <td>Columna de Camilo Espinoza.</td>
-            <td><code>single.php (Columna)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-columna-meme.html">Columna: Meme, humor digital y sátira política</a></td>
-            <td>Columna de Matías Hermosilla.</td>
-            <td><code>single.php (Columna)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-columna-futuro.html">Columna: ¿Cuándo dejamos de imaginar un futuro mejor?</a></td>
-            <td>Columna de Paloma Ávila Barrera.</td>
-            <td><code>single.php (Columna)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-columna-ia.html">Columna: Cuando una IA aprende nuestros modismos…</a></td>
-            <td>Columna de Sebastián Ferrada Aliaga.</td>
-            <td><code>single.php (Columna)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-columna-match.html">Columna: Del Messenger al match</a></td>
-            <td>Columna de Javier Manríquez.</td>
-            <td><code>single.php (Columna)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="single-columna-relato.html">Columna: El colapso del relato político…</a></td>
-            <td>Columna de Mirko Macari.</td>
-            <td><code>single.php (Columna)</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary">Páginas</td>
-            <td><a href="quienes-somos.html">Quiénes somos</a></td>
-            <td>Textos literales de la Brújula Editorial.</td>
-            <td><code>page.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="contacto.html">Contacto</a></td>
-            <td>Formulario y otras formas de contacto.</td>
-            <td><code>page-contacto.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="page.html">Página genérica</a></td>
-            <td>Ejemplo con «Transparencia».</td>
-            <td><code>page.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="privacidad.html">Política de privacidad</a></td>
-            <td>Borrador según la ley chilena de datos personales, con campos por completar.</td>
-            <td><code>page.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="condiciones-suscripcion.html">Condiciones de suscripción</a></td>
-            <td>Planes Abierta, Conversa y Encuentro, invitaciones, cobro, cambio y cancelación.</td>
-            <td><code>page.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="normas-participacion.html">Normas de participación</a></td>
-            <td>Reglas para comentar y moderación.</td>
-            <td><code>page.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="404.html">Página no encontrada</a></td>
-            <td>Error 404 con buscador.</td>
-            <td><code>404.php</code></td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="guia-editor.html">Guía de bloques del editor</a></td>
-            <td>Página de prueba con todos los bloques de Gutenberg (títulos, citas, galería, tabla, embeds, columnas, notas al pie…) para revisar el estilo de <code>.cuerpo</code>.</td>
-            <td><code>page.php</code> (borrador, no se publica)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary">Suscripción</td>
-            <td><a href="ingresar.html">Ingresar</a></td>
-            <td>Iniciar sesión, crear cuenta (con el plan preseleccionado) y recuperar contraseña, en pestañas. El panel «Hazte Anómala» se abre desde el header en todas las páginas.</td>
-            <td>Plantilla de acceso del plugin de cuentas</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="mi-cuenta.html">Mi cuenta</a></td>
-            <td>Panel con sesión iniciada: perfil (foto y nombre público de los comentarios), suscripción (con confirmación de cancelación), invitaciones de Encuentro, pagos, newsletter y seguridad.</td>
-            <td>Plantilla «mi cuenta» + integración propia con la pasarela</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="nueva-contrasena.html">Nueva contraseña</a></td>
-            <td>Página del enlace del correo de recuperación: crear contraseña nueva y, al lado, el aviso de enlace vencido.</td>
-            <td>Plantilla de acceso del plugin de cuentas (<code>wp-login.php?action=rp</code>)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary">Flujos de suscripción</td>
-            <td><a href="pago.html">Pago de suscripción</a></td>
-            <td>Resumen del plan elegido y paso a la pasarela de pago.</td>
-            <td>Plugin de membresías (checkout)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="suscripcion-confirmada.html">Suscripción confirmada</a></td>
-            <td>Mensaje tras un pago exitoso, con los beneficios del plan.</td>
-            <td>Plugin de membresías (confirmación)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="pago-rechazado.html">Pago no completado</a></td>
-            <td>Vuelta desde la pasarela cuando el pago se rechaza o se cancela: motivo, qué hacer e intentar de nuevo.</td>
-            <td>Plugin de membresías (pedido fallido)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="aporte-gracias.html">Gracias por tu aporte</a></td>
-            <td>Agradecimiento tras un aporte único.</td>
-            <td>Plugin de membresías / donaciones (confirmación)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="newsletter-confirmar.html">Confirma tu correo</a></td>
-            <td>Aviso tras suscribirse al newsletter: falta confirmar desde el correo.</td>
-            <td>Proveedor de newsletter (doble opt-in)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="newsletter-baja.html">Baja del newsletter</a></td>
-            <td>Confirmación de la baja del newsletter.</td>
-            <td>Proveedor de newsletter</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary"></td>
-            <td><a href="correos.html">Correos del sistema</a></td>
-            <td>Textos de los correos automáticos: cuenta, contraseña, pagos, cobro fallido, cancelación, aporte, newsletter, invitación Encuentro y respuestas a comentarios.</td>
-            <td>Plantillas de WordPress, del plugin de membresías y del proveedor de newsletter (referencia, no se publica)</td>
-          </tr>
-          <tr>
-            <td class="text-body-secondary">Propuestas</td>
-            <td><a href="destacados-propuestas.html">Destacados: propuestas</a></td>
-            <td>Tres variantes del destacado de la portada (imagen oscurecida, texto aparte y mosaico sin carrusel) junto a «Lo nuevo». Elegir una.</td>
-            <td>Solo revisión</td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
+<li class="nav-item"><a class="nav-link" href="cartelera.html">Cartelera</a></li>
+<li class="nav-item d-lg-none"><a class="nav-link" href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">Instagram</a></li>
+<li class="nav-item d-lg-none"><a class="nav-link" href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">TikTok</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Buscador (get_search_form): busca por título, tema y autor. El parámetro "s" es el de WordPress -->
+<div class="collapse" id="buscador">
+<div class="container-fluid pb-3">
+<form action="busqueda.html" class="form-fila" role="search">
+<label class="visually-hidden" for="buscar">Buscar</label>
+<input id="buscar" name="s" placeholder="Busca por título, tema o autor" type="search"/>
+<button class="btn-brand" type="submit">Buscar</button>
+</form>
+</div>
+</div>
+</header>
+<h1 class="visually-hidden">Anómala · Intensa, dispersa, distinta</h1>
+<!--
+        BANNER (front-page.php): los destacados, elegidos y ordenados desde el administrador (anm_destacado + anm_destacado_orden),
+        a todo el ancho de la pantalla: la gráfica de la nota, el titular, la bajada y el autor. Carrusel con flechas.
+      -->
+<section aria-label="Destacados" class="banner">
+<div class="carousel slide" data-bs-ride="false" id="destacados">
+<div class="carousel-inner">
+<div class="carousel-item active">
+<img alt="" class="banner-foto" src="columna-sellos-banner.webp"/>
+<div class="banner-texto">
+<span class="nota-tags"><a href="eje.html">Columna</a><a href="eje.html">Política cultural</a></span>
+<h2><a class="text-reset" href="single-columna-sellos.html">Yo vengo a hablar por vuestros sellos negros y octogonales</a></h2>
+<p>¿Qué sello negro llevarían nuestras propias opiniones? Alberto Mayol cruza las tablas de la Ley con los octágonos del supermercado para preguntarse qué queda del pensamiento crítico cuando la condena llega antes que el juicio.</p>
+<p class="entry-info justify-content-center mb-0"><span>Por Alberto Mayol</span><span>2 min</span></p>
+</div>
+</div>
+<div class="carousel-item">
+<img alt="" class="banner-foto" src="columna-rosalba-banner.webp"/>
+<div class="banner-texto">
+<span class="nota-tags"><a href="vida-real.html">Columna</a><a href="vida-real.html">Consumo</a></span>
+<h2><a class="text-reset" href="single-columna-rosalba.html">Fraude navideño: Rosalba y la frustración de mi deseo</a></h2>
+<p>Tres Navidades pidiendo la misma muñeca y una cuarta que no salió como esperaba. Catalina Tapia vuelve a la Rosalba de Jesmar para preguntarse si sus ganas de comprar nacen de un deseo que nunca se cumplió.</p>
+<p class="entry-info justify-content-center mb-0"><span>Por Catalina Tapia Díaz</span><span>5 min</span></p>
+</div>
+</div>
+<div class="carousel-item">
+<img alt="" class="banner-foto" src="columna-stevie-wonder-banner.webp"/>
+<div class="banner-texto">
+<span class="nota-tags"><a href="eje.html">Columna</a><a href="eje.html">Música</a></span>
+<h2><a class="text-reset" href="single-columna-stevie-wonder.html">Cuando Stevie Wonder cambió las reglas de la industria musical</a></h2>
+<p>A cincuenta años de <em>Songs in the Key of Life</em>, la obra de Stevie Wonder demuestra que la libertad creativa, la innovación musical y el éxito comercial pueden coexistir.</p>
+<p class="entry-info justify-content-center mb-0"><span>Por Vicente Ramírez</span><span>4 min</span></p>
+</div>
+</div>
+</div>
+<button aria-label="Anterior" class="carousel-control-prev" data-bs-slide="prev" data-bs-target="#destacados" type="button"><span aria-hidden="true">‹</span></button>
+<button aria-label="Siguiente" class="carousel-control-next" data-bs-slide="next" data-bs-target="#destacados" type="button"><span aria-hidden="true">›</span></button>
+</div>
+</section>
+<!-- HUINCHA DE SUSCRIPCIÓN: bajo el banner. Lleva a la página de suscripciones -->
+<section aria-label="Hazte Anómala" class="huincha">
+<div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-3">
+<div class="huincha-texto">
+<p class="etiqueta">Hazte Anómala</p>
+<p class="h3 mb-0">En Anómala no hay muros de pago, pero sí trabajo remunerado. Con tu aporte mensual sostienes debates culturales, crítica independiente y la cartelera cultural. Elige tu perfil y súmate</p>
+</div>
+<a class="btn-hazte" href="suscripciones.html">Hazte Anómala</a>
+</div>
+</section>
+<!--
+        RECIENTES: las últimas publicaciones, automático (WP_Query por fecha). Solo imagen, formato y tema como parches sobre la imagen,
+        título, autor y tiempo estimado de lectura (cantidad de palabras ÷ 200).
+      -->
+<section>
+<div class="container-fluid mt-5">
+<div class="d-flex justify-content-between align-items-baseline gap-3">
+<h1 class="titulo-cinta">Recientes</h1>
+<a class="link-mas mt-0 text-nowrap" href="publicaciones.html">Ver más</a>
+</div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4 entry-grid entry-grid--corta">
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-entrevista-orlandini.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Entrevista</a><a href="eje.html">Música</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="https://i.ytimg.com/vi/OvlHx2x7opU/hqdefault.jpg"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-entrevista-orlandini.html">¿Qué haría Beethoven en tiempos de Spotify?</a></h3>
+<p>¿Qué posibilidades tiene una guitarra clásica de diez minutos frente a la inmediatez de TikTok? Conversamos con Luis Orlandini, Premio Nacional de Música 2026, sobre los desafíos de hacer música en tiempos de algoritmos, lo que perdemos cuando el arte sale de las aulas y los prejuicios que todavía rodean a la música docta.</p>
+<div class="entry-info mt-auto"><span>por Camila Ibáñez</span><span>Video</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-sellos.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Política cultural</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-sellos-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-sellos.html">Yo vengo a hablar por vuestros sellos negros y octogonales</a></h3>
+<p>¿Qué sello negro llevarían nuestras propias opiniones? Alberto Mayol cruza las tablas de la Ley con los octágonos del supermercado para preguntarse qué queda del pensamiento crítico cuando la condena llega antes que el juicio.</p>
+<div class="entry-info mt-auto"><span>por Alberto Mayol</span><span>2 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-financiamiento.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Política cultural</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-financiamiento-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-financiamiento.html">¿Quién decide qué cultura se financia?</a></h3>
+<p>El Estado no es un curador: de la polémica por el Simón Bolívar de Dávila a las restricciones en las bases concursables, cada crisis cultural reactiva la trampa de confundir fomento con censura.</p>
+<div class="entry-info mt-auto"><span>por Juan Carlos Silva Aldunate</span><span>5 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-antimanual.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Teatro</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-antimanual-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-antimanual.html">Antimanual del buen espectador</a></h3>
+<p>¿Y si dejáramos de comportarnos como espectadores ejemplares? Ofelia Del Desacato propone dinamitar en siete actos las buenas costumbres teatrales y reivindicar el derecho a ser un público insoportable.</p>
+<div class="entry-info mt-auto"><span>por Ofelia Del Desacato</span><span>3 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-zigzagueando.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Gastronomía</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="zigzagueando-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-zigzagueando.html">Tres mesas para sentirse en casa</a></h3>
+<p>Una cazuela en La Florida, un restaurante de mesas gastadas en el centro y una picada cubana. Tres paradas para averiguar qué hace que alguien se sienta en casa en una ciudad llena de desconocidos.</p>
+<div class="entry-info mt-auto"><span>por Juan de Zigzagueando</span><span>3 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-emprendimiento.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Trabajo cultural</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-emprendimiento-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-emprendimiento.html">El emprendimiento también es cultura</a></h3>
+<p>Alejandra Mustakis propone sacar la cultura de las vitrinas y el emprendimiento de las planillas de cálculo. A partir de su proyecto <em>Creativeros</em>, reflexiona sobre cómo los oficios locales, el ingenio territorial y las historias que contamos en la infancia moldean nuestra identidad y lo que nos atrevemos a imaginar como país.</p>
+<div class="entry-info mt-auto"><span>por Alejandra Mustakis</span><span>4 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-noche.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Música</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-noche-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-noche.html">La noche que te merecías, Cristóbal</a></h3>
+<p>De escuchar MP3 en bucle a llegar corriendo encorbatado a un show épico. El Profesor Ternura repasa años de canciones, formatos varios y la magia de ver a Cristóbal Briceño celebrando su historia en vivo.</p>
+<div class="entry-info mt-auto"><span>por Matías Hermosilla</span><span>2 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-algoritmo-quiltro.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Cultura digital</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-algoritmo-quiltro.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-algoritmo-quiltro.html">El algoritmo elige al quiltro. ¿Cómo ser creativo en la era de la IA?</a></h3>
+<p>Con un prompt vago, la IA te entrega lo más previsible. Para armar algo propio, tienes que rellenar tú los espacios en blanco.</p>
+<div class="entry-info mt-auto"><span>por Sebastián Ferrada</span><span>3 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-meadero.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Artes visuales</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-meadero-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-meadero.html">El meadero que cambió la historia</a></h3>
+<p>Todo buen mito esconde un detalle que conviene mirar de cerca. Jaime Coloma revisita el escándalo del urinario más famoso del siglo XX y la pista que pone en duda la autoría absoluta de Marcel Duchamp.</p>
+<div class="entry-info mt-auto"><span>por Jaime Coloma Tirapegui</span><span>4 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-rosalba.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Consumo</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-rosalba-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-rosalba.html">Fraude navideño: Rosalba y la frustración de mi deseo</a></h3>
+<p>Tres Navidades pidiendo la misma muñeca y una cuarta que no salió como esperaba. Catalina Tapia vuelve a la Rosalba de Jesmar para preguntarse si sus ganas de comprar nacen de un deseo que nunca se cumplió.</p>
+<div class="entry-info mt-auto"><span>por Catalina Tapia Díaz</span><span>5 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-crossfit.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Deporte</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-crossfit-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-crossfit.html">La vida CrossFit</a></h3>
+<p>Tres pilares para construir una mejor capacidad física y una vida más plena. Pável Sáenz, entrenador y dueño de un gimnasio afiliado, explica por qué CrossFit puede ser mucho más que un método de entrenamiento.</p>
+<div class="entry-info mt-auto"><span>por Pável Sáenz</span><span>4 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-planeta.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Territorios</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-planeta-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-planeta.html">Guía para defender el planeta sin convertirte en un hippie alarmista intragable</a></h3>
+<p>¿Cómo hablar de crisis climática sin arruinar el asado? Alonso Matías Pikaia corre el debate del sermón moral al poder político para defender el agua y el territorio antes de que comiencen los incendios de verano.</p>
+<div class="entry-info mt-auto"><span>por Alonso Matías Pikaia</span><span>5 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-stevie-wonder.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Música</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-stevie-wonder.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-stevie-wonder.html">Cuando Stevie Wonder cambió las reglas de la industria musical</a></h3>
+<p>A cincuenta años de <em>Songs in the Key of Life</em>, la obra de Stevie Wonder demuestra que la libertad creativa, la innovación musical y el éxito comercial pueden coexistir.</p>
+<div class="entry-info mt-auto"><span>por Vicente Ramírez</span><span>4 min</span></div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="container-fluid mt-5">
+<div class="d-flex justify-content-between align-items-baseline gap-3">
+<h1 class="c-lime titulo-cinta"><a class="text-reset" href="eje.html">Cultura</a></h1>
+<a class="link-mas mt-0 text-nowrap" href="eje.html">Ver sección</a>
+</div>
+<p class="bajada-seccion">Disciplinas artísticas, creación e industrias culturales: quiénes hacen cultura, cómo y con qué recursos.</p>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4 entry-grid entry-grid--corta">
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-sellos.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Política cultural</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-sellos-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-sellos.html">Yo vengo a hablar por vuestros sellos negros y octogonales</a></h3>
+<p>¿Qué sello negro llevarían nuestras propias opiniones? Alberto Mayol cruza las tablas de la Ley con los octágonos del supermercado para preguntarse qué queda del pensamiento crítico cuando la condena llega antes que el juicio.</p>
+<div class="entry-info mt-auto"><span>por Alberto Mayol</span><span>2 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-financiamiento.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Política cultural</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-financiamiento-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-financiamiento.html">¿Quién decide qué cultura se financia?</a></h3>
+<p>El Estado no es un curador: de la polémica por el Simón Bolívar de Dávila a las restricciones en las bases concursables, cada crisis cultural reactiva la trampa de confundir fomento con censura.</p>
+<div class="entry-info mt-auto"><span>por Juan Carlos Silva Aldunate</span><span>5 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-antimanual.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Teatro</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-antimanual-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-antimanual.html">Antimanual del buen espectador</a></h3>
+<p>¿Y si dejáramos de comportarnos como espectadores ejemplares? Ofelia Del Desacato propone dinamitar en siete actos las buenas costumbres teatrales y reivindicar el derecho a ser un público insoportable.</p>
+<div class="entry-info mt-auto"><span>por Ofelia Del Desacato</span><span>3 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-emprendimiento.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="eje.html">Columna</a><a href="eje.html">Trabajo cultural</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-emprendimiento-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-emprendimiento.html">El emprendimiento también es cultura</a></h3>
+<p>Alejandra Mustakis propone sacar la cultura de las vitrinas y el emprendimiento de las planillas de cálculo. A partir de su proyecto <em>Creativeros</em>, reflexiona sobre cómo los oficios locales, el ingenio territorial y las historias que contamos en la infancia moldean nuestra identidad y lo que nos atrevemos a imaginar como país.</p>
+<div class="entry-info mt-auto"><span>por Alejandra Mustakis</span><span>4 min</span></div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="container-fluid mt-5">
+<div class="d-flex justify-content-between align-items-baseline gap-3">
+<h1 class="c-pink titulo-cinta"><a class="text-reset" href="vida-real.html">Vida real</a></h1>
+<a class="link-mas mt-0 text-nowrap" href="vida-real.html">Ver sección</a>
+</div>
+<p class="bajada-seccion">La cultura en lo cotidiano: barrios, trabajos, rutinas y las formas en que vivimos, nos juntamos y recordamos.</p>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4 entry-grid entry-grid--corta">
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-zigzagueando.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Gastronomía</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="zigzagueando-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-zigzagueando.html">Tres mesas para sentirse en casa</a></h3>
+<p>Una cazuela en La Florida, un restaurante de mesas gastadas en el centro y una picada cubana. Tres paradas para averiguar qué hace que alguien se sienta en casa en una ciudad llena de desconocidos.</p>
+<div class="entry-info mt-auto"><span>por Juan de Zigzagueando</span><span>3 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-noche.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Música</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-noche-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-noche.html">La noche que te merecías, Cristóbal</a></h3>
+<p>De escuchar MP3 en bucle a llegar corriendo encorbatado a un show épico. El Profesor Ternura repasa años de canciones, formatos varios y la magia de ver a Cristóbal Briceño celebrando su historia en vivo.</p>
+<div class="entry-info mt-auto"><span>por Matías Hermosilla</span><span>2 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-algoritmo-quiltro.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Cultura digital</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-algoritmo-quiltro.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-algoritmo-quiltro.html">El algoritmo elige al quiltro. ¿Cómo ser creativo en la era de la IA?</a></h3>
+<p>Con un prompt vago, la IA te entrega lo más previsible. Para armar algo propio, tienes que rellenar tú los espacios en blanco.</p>
+<div class="entry-info mt-auto"><span>por Sebastián Ferrada</span><span>3 min</span></div>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="entry-card">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="single-columna-rosalba.html" tabindex="-1"></a>
+<div class="entry-cat"><a href="vida-real.html">Columna</a><a href="vida-real.html">Consumo</a></div>
+<div class="entry-img">
+<img alt="" class="entry-photo" loading="lazy" src="columna-rosalba-portada.webp"/>
+</div>
+<div class="entry-content">
+<h3><a class="text-reset" href="single-columna-rosalba.html">Fraude navideño: Rosalba y la frustración de mi deseo</a></h3>
+<p>Tres Navidades pidiendo la misma muñeca y una cuarta que no salió como esperaba. Catalina Tapia vuelve a la Rosalba de Jesmar para preguntarse si sus ganas de comprar nacen de un deseo que nunca se cumplió.</p>
+<div class="entry-info mt-auto"><span>por Catalina Tapia Díaz</span><span>5 min</span></div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!--
+        MIRADAS ANÓMALAS: círculos con la cara y el nombre (solo nombre y apellido, sin cargo) de cada escritor/a, elegidos desde el administrador.
+        Enlazan al perfil (author.php). Mientras no haya fotos, iniciales.
+      -->
+<section>
+<div class="container-fluid mt-5">
+<h2 class="text-center mb-5">Miradas anómalas</h2>
+<div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-4 text-center">
+<div class="col">
+<a class="d-block text-reset" href="single-columna-sellos.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="alberto-mayol-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Alberto Mayol</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-financiamiento.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="jc-silva-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Juan Carlos Silva</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-antimanual.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="ofelia-del-desacato-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Ofelia Del Desacato</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-zigzagueando.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="zigzagueando-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Juan de Zigzagueando</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-emprendimiento.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="alejandra-mustakis-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Alejandra Mustakis</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-noche.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="matias-hermosilla-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Matías Hermosilla</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-algoritmo-quiltro.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="sebastian-ferrada-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Sebastián Ferrada</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-meadero.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="jaime-coloma-tirapegui-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Jaime Coloma Tirapegui</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-rosalba.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="catalina-tapia-diaz-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Catalina Tapia Díaz</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-crossfit.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="pavel-saenz-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Pável Sáenz</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-planeta.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="alonso-pikaia-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Alonso Matías Pikaia</h3>
+</a>
+</div>
+<div class="col">
+<a class="d-block text-reset" href="single-columna-stevie-wonder.html">
+<img alt="" class="avatar mx-auto mb-3" height="140" loading="lazy" src="vicente-ramirez-avatar.webp" style="--avatar: 140px" width="140"/>
+<h3 class="h3 mb-0">Vicente Ramírez</h3>
+</a>
+</div>
+</div>
+<p class="text-center mt-4 mb-0"><a class="link-mas" href="autores.html">Ver todas las miradas</a></p>
+</div>
+</section>
+<!--
+        CARTELERA (selección breve): solo actividades vigentes, elegidas como destacadas desde el administrador.
+        Los eventos finalizados salen solos. Los filtros (fecha, región/comuna, disciplina, precio) viven en cartelera.html.
+        --d = color de la disciplina.
+      -->
+<section>
+<div class="container-fluid mt-5">
+<h2>Cartelera</h2>
+<p class="bajada-seccion">Mapa de actividades que componen el pulso cultural. Nuestra selección curada de lo imperdible y necesario de la escena cultural chilena. Todos los territorios y para todos los bolsillos.</p>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+<div class="col">
+<article class="evento" style="--d: var(--ui-highlight)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-lavandas-girasoles-y-rosas-marchitas.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de Lavandas, girasoles y rosas marchitas" class="entry-photo" loading="lazy" src="cartelera/lavandas-girasoles-y-rosas-marchitas.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-lavandas-girasoles-y-rosas-marchitas.html">Lavandas, girasoles y rosas marchitas</a></h3>
+<p class="entry-info mb-0"><span>Teatro Sidarte · Recoleta, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="evento" style="--d: var(--brand)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-el-cascanueces.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de El Cascanueces" class="entry-photo" loading="lazy" src="cartelera/el-cascanueces.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-16">Mié<b>16</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-el-cascanueces.html">El Cascanueces</a></h3>
+<p class="entry-info mb-0"><span>Teatro Nescafé de las Artes (Providencia) · Providencia, Metropolitana</span></p>
+</div>
+</article>
+</div>
+<div class="col">
+<article class="evento" style="--d: var(--ui-success)">
+<a aria-hidden="true" class="stretched-link" data-cubre="" href="evento-la-vida-festival.html" tabindex="-1"></a>
+<div class="entry-img">
+<img alt="Afiche de LA VIDA Festival" class="entry-photo" loading="lazy" src="cartelera/la-vida-festival.webp"/>
+</div>
+<time class="evento-fecha" datetime="2026-12-17">Jue<b>17</b>dic</time>
+<div class="entry-content">
+<h3><a class="text-reset" href="evento-la-vida-festival.html">LA VIDA Festival</a></h3>
+<p class="entry-info mb-0"><span>Club Chocolate · Recoleta, Metropolitana</span></p>
+</div>
+</article>
+</div>
+</div>
+<a class="btn-brand mt-4" href="cartelera.html">Ver cartelera completa</a>
+</div>
+</section>
+<!--
+        PROYECTO ACOGIDO A LA LEY DE DONACIONES CULTURALES: logo del Ministerio de las Culturas (Mincap).
+        Archivo oficial tomado de cultura.gob.cl (logo-mincap.svg).
+      -->
+<section>
+<div class="container-fluid mt-5">
+<div class="donaciones">
+<p class="h3 mb-0">Proyecto acogido a la Ley de Donaciones Culturales</p>
+<img alt="Ministerio de las Culturas, las Artes y el Patrimonio. Proyecto acogido a la Ley de Donaciones Culturales" class="logo-donaciones" height="617" src="logo-donaciones-culturales.webp" width="1400"/>
+</div>
+</div>
+</section>
+<!--
+        ALIANZAS: logos en blanco sobre fondo transparente (alianza-*.webp), ordenados desde el administrador.
+        Cada logo cabe en la misma caja (.alianzas__logo) para que se vean de un peso parecido.
+        En WordPress, si no hay alianzas confirmadas el bloque completo no se imprime.
+      -->
+<section aria-labelledby="alianzas-titulo" class="alianzas">
+<div class="container-fluid mt-5">
+<h2 id="alianzas-titulo">Alianzas</h2>
+<ul class="alianzas__lista list-unstyled mb-0">
+<li class="alianzas__logo"><img alt="Red Salas de Teatro Metropolitana" height="657" loading="lazy" src="alianza-red-salas-teatro.webp" width="561"/></li>
+<li class="alianzas__logo"><img alt="arte&amp;punto, asociación de agentes culturales" height="371" loading="lazy" src="alianza-arte-y-punto.webp" width="1200"/></li>
+<li class="alianzas__logo"><img alt="Red de Festivales Artes Escénicas Chile" height="367" loading="lazy" src="alianza-red-festivales.webp" width="947"/></li>
+</ul>
+</div>
+</section>
+<!--
+        HAZTE ANÓMALA: newsletter gratis (Anómala Abierta) + acceso a los planes.
+        Conectar el formulario al servicio de newsletter: doble confirmación y baja en cada envío.
+        Los planes pagos también lo reciben: el servicio debe evitar registros duplicados por correo.
+      -->
+<section class="mt-5" id="newsletter">
+<div class="container-fluid">
+<div class="s-rasgada">
+<div class="row g-4 align-items-center">
+<div class="col-12 col-lg-7">
+<h2>Recibe Anómala en tu correo</h2>
+<p>Historias, ideas y panoramas para mirar la cultura desde otros lugares.</p>
+<p class="mb-0">¿Quieres comentar y participar del debate? <a class="text-reset text-decoration-underline" href="suscripciones.html">Conoce los planes de Hazte Anómala</a>.</p>
+</div>
+<div class="col-12 col-lg-5">
+<form action="newsletter-confirmar.html">
+<div class="form-fila">
+<label class="visually-hidden" for="newsletter-mail">Tu correo</label>
+<input id="newsletter-mail" placeholder="tu@correo.cl" required="" type="email"/>
+<button class="btn-dark" type="submit">Suscribirme gratis</button>
+</div>
+<div class="form-check mt-2 mb-0">
+<input class="form-check-input" id="newsletter-terminos" required="" type="checkbox"/>
+<label class="form-check-label" for="newsletter-terminos">Acepto los <a class="text-reset text-decoration-underline" href="condiciones-suscripcion.html">términos y condiciones</a> y la <a class="text-reset text-decoration-underline" href="privacidad.html">política de privacidad</a>.</label>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER (footer.php) -->
+<footer class="footer">
+<div class="container-fluid">
+<div class="row g-5">
+<div class="col-12 col-lg-3 footer-marca">
+<a aria-label="Anómala, ir al inicio" class="d-block" href="home-page.html">
+<img alt="Anómala · Intensa, dispersa, distinta" class="footer-logo" height="332" src="logo-lema.webp" width="1081"/>
+</a>
+<p>Conectamos voces, disciplinas, territorios y públicos de la cultura.</p>
+<a href="mailto:hola@anomala.org">hola@anomala.org</a>
+</div>
+<nav aria-label="Contenidos" class="col-6 col-md-4 col-lg-2 offset-lg-3">
+<h2 class="h3">Contenidos</h2>
+<ul class="tematicas">
+<li><a href="eje.html">Cultura</a></li>
+<li><a href="vida-real.html">Vida real</a></li>
+<li>Secciones</li>
+<li><a href="cartelera.html">Cartelera</a></li>
+</ul>
+</nav>
+<nav aria-label="Anómala" class="col-6 col-md-4 col-lg-2">
+<h2 class="h3">Anómala</h2>
+<ul class="tematicas">
+<li><a href="quienes-somos.html">Quiénes somos</a></li>
+<li><a href="suscripciones.html">Hazte Anómala</a></li>
 
-      <p class="small text-body-secondary mt-4">Las notas son los 12 contenidos de lanzamiento (acta del 19 de octubre de 2026): títulos, bajadas, autores y secciones vienen de ahí; el cuerpo es lorem ipsum y las fotos son referenciales de Unsplash. Actualizado el 27 de octubre de 2026.</p>
-    </main>
-  </body>
+<li><a href="mi-cuenta.html">Mi cuenta</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+</nav>
+<nav aria-label="Síguenos" class="col-6 col-md-4 col-lg-2">
+<h2 class="h3">Síguenos</h2>
+<!-- LinkedIn: completar con la URL de la página cuando el cliente la cree -->
+<ul class="tematicas">
+<li><a href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">Instagram</a></li>
+<li><a href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">Tiktok</a></li>
+<li><a href="https://www.youtube.com/channel/UCpAfP8lTuHONUhcDJenCBBA" rel="noopener" target="_blank">Youtube</a></li>
+<li><a href="https://www.linkedin.com/" rel="noopener" target="_blank">LinkedIn</a></li>
+</ul>
+</nav>
+</div>
+<div class="entry-info border-top pt-3 mt-5">
+<span>© 2026 Anómala</span>
+<span><a href="privacidad.html">Privacidad</a> · <a href="condiciones-suscripcion.html">Condiciones de suscripción</a> · <a href="normas-participacion.html">Normas de participación</a> · <a href="#">Créditos</a></span>
+<span>Desarrollado por <a href="https://maggiore.cl" rel="noopener" target="_blank">Maggiore</a></span>
+</div>
+</div>
+</footer>
+</main>
+<!--
+      AVISO DE COOKIES. En WordPress lo pone un plugin de consentimiento (Complianz, CookieYes…), que además
+      bloquea la analítica hasta que se acepta: por defecto no se carga nada que no sea necesario.
+      En la maqueta, script.js lo muestra si no hay elección guardada y la recuerda en localStorage.
+    -->
+<div aria-label="Aviso de cookies" class="position-fixed bottom-0 start-0 end-0 py-3 border-top" data-cookies="" hidden="" role="region" style="z-index: 1030; background: var(--bg-deep)">
+<div class="container-fluid d-flex flex-wrap align-items-center gap-3">
+<p class="mb-0 me-auto">Usamos cookies propias y de analítica para saber qué se lee y mejorar el sitio. <a href="privacidad.html">Política de privacidad</a>.</p>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn-dark border" data-cookies-opcion="necesarias" type="button">Solo necesarias</button>
+<button class="btn-brand" data-cookies-opcion="todas" type="button">Aceptar</button>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
 </html>
