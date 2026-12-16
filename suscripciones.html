@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Hazte Anómala · Anómala</title>
+<title>Muy pronto · Anómala</title>
 <!-- Fuentes: Typekit (títulos) y Google Fonts (texto). preconnect adelanta la conexión -->
 <link crossorigin="" href="https://use.typekit.net" rel="preconnect"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -16,7 +16,12 @@
 </head>
 <body>
 <main>
-<!-- HEADER (header.php) -->
+<!--
+        HEADER (header.php): una sola huincha, fija arriba.
+        Orden: Logo · Instagram · Lupa · Cuenta · Quiénes somos · Cultura · Vida real · Temas · Cartelera · Hazte Anómala
+        Móvil: logo, lupa, "Hazte Anómala" y menú desplegable (Instagram baja al menú).
+        Los formatos (columna, entrevista, crónica…) ya no van en el header: identifican cada contenido y filtran en Temas.
+      -->
 <header class="mid-nav sticky-top" data-bs-theme="dark">
 <nav aria-label="Navegación principal" class="navbar navbar-expand-lg">
 <div class="container-fluid gap-2">
@@ -57,7 +62,6 @@
 <li class="nav-item"><a class="nav-link" href="quienes-somos.html">Quiénes somos</a></li>
 <li class="nav-item"><a class="nav-link" href="eje.html">Cultura</a></li>
 <li class="nav-item"><a class="nav-link" href="vida-real.html">Vida real</a></li>
-
 <li class="nav-item"><a class="nav-link" href="cartelera.html">Cartelera</a></li>
 <li class="nav-item d-lg-none"><a class="nav-link" href="https://www.instagram.com/anomala_org/" rel="noopener" target="_blank">Instagram</a></li>
 <li class="nav-item d-lg-none"><a class="nav-link" href="https://www.tiktok.com/@anomala.org" rel="noopener" target="_blank">TikTok</a></li>
@@ -76,116 +80,44 @@
 </div>
 </div>
 </header>
-<!--
-        PÁGINA DE SUSCRIPCIONES (page-suscripciones.php): cinco perfiles, cada uno con el nombre de un referente anómalo.
-        Los contenidos editoriales son gratuitos: los perfiles pagos habilitan los comentarios, las invitaciones y los créditos.
-        Los botones llevan a ingresar.html?plan=… (registro + pago); el cobro recurrente lo resuelve la pasarela.
-      -->
+<!-- ERROR 404 (en WordPress: 404.php). Buscador (get_search_form) y accesos a las secciones y a Temas -->
+<section class="py-5">
+<div class="container-fluid">
+<div class="row justify-content-center text-center">
+<div class="col-12 col-lg-8 py-5">
+<p class="etiqueta mb-2">Hazte Anómala</p>
+<h1>Muy pronto podrás ser parte de Anómala</h1>
+<p class="lead">Estamos preparando las suscripciones y los aportes. Mientras tanto, si quieres apoyar el proyecto o recibir novedades, escríbenos.</p>
+<a class="btn-brand mt-3" href="mailto:hola@anomala.org?subject=Quiero%20ser%20parte%20de%20An%C3%B3mala">hola@anomala.org</a>
+<p class="mt-4"><a class="link-mas" href="home-page.html">Volver al inicio</a></p>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter. Conectar el formulario al proveedor de correo que usen (Mailchimp, Substack, etc.) -->
 <section>
-<div class="container-fluid mt-5">
-<div class="susc-intro">
-<h1 class="frase-grande">Sé anómala/o</h1>
-<p class="h3">¿Qué referente anómalo eres según tu suscripción?</p>
-<p class="lead">En Anómala no hay muros de pago, pero sí trabajo remunerado. Con tu aporte mensual sostienes debates culturales, crítica independiente y la cartelera cultural. Elige tu perfil y súmate.</p>
+<div class="container-fluid">
+<div class="s-rasgada">
+<div class="row g-4 align-items-center">
+<div class="col-12 col-lg-7">
+<h2>Recibe Anómala en tu correo</h2>
+<p class="mb-0">Historias, ideas y panoramas para mirar la cultura desde otros lugares.</p>
 </div>
-<!-- Términos: los botones de perfil se habilitan al aceptar (en WP, además, se valida en el registro) -->
-<div class="form-check my-4">
-<input class="form-check-input" data-terminos="" id="acepto-terminos" type="checkbox"/>
-<label class="form-check-label" for="acepto-terminos">Acepto los <a href="condiciones-suscripcion.html">términos y condiciones de suscripción</a> y las <a href="normas-participacion.html">normas de participación</a>.</label>
-</div>
-<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-<div class="col">
-<article class="perfil perfil-papel">
-<span aria-hidden="true" class="perfil-num perfil-num-lime">01</span>
-<h2 class="h2">Keanu Reeves</h2>
-<p class="perfil-monto"><b>$0</b> / mes<span class="d-block etiqueta">Acceso libre por registro</span></p>
-<p>El tipo más humilde no te va a cobrar, abre gratis las puertas del sitio y te manda el boletín al correo.</p>
-<ul class="perfil-beneficios">
-<li>Acceso abierto a todos los artículos, ensayos y reportajes del sitio.</li>
-<li>Suscripción a nuestro newsletter semanal con curaduría y cartelera cultural.</li>
-</ul>
-<a class="btn-brand" data-requiere-terminos="" href="ingresar.html?plan=keanu#registro">Registrarme gratis</a>
-</article>
-</div>
-<div class="col">
-<article class="perfil perfil-negro">
-<span aria-hidden="true" class="perfil-num perfil-num-pink">02</span>
-<h2 class="h2">Britney Spears</h2>
-<p class="perfil-monto"><b>$3.000</b> / mes</p>
-<p>Sin filtros ni censura, canalizas su espíritu desbloqueando el acceso exclusivo a comentarios para decir exactamente lo que piensas.</p>
-<ul class="perfil-beneficios">
-<li>Todo lo incluido en el nivel anterior.</li>
-<li><b>Acceso prioritario a comentarios:</b> habilitación exclusiva para debatir en las publicaciones antes que el resto.</li>
-<li><b>Sello de Lector Crítico</b> en tu perfil de usuario.</li>
-</ul>
-<a class="btn-pink" data-requiere-terminos="" href="ingresar.html?plan=britney#registro">Elegir este perfil</a>
-</article>
-</div>
-<div class="col">
-<article class="perfil perfil-papel">
-<span aria-hidden="true" class="perfil-num perfil-num-lime">03</span>
-<h2 class="h2">Quentin Tarantino</h2>
-<p class="perfil-monto"><b>$8.000</b> / mes</p>
-<p>Fanático del circuito en vivo, desbloqueas pases preferenciales a todos nuestros eventos y estrenos presenciales.</p>
-<ul class="perfil-beneficios">
-<li>Todo lo incluido en los niveles anteriores.</li>
-<li>Invitaciones preferenciales a todos los eventos, conversatorios y encuentros de la comunidad durante el año.</li>
-</ul>
-<a class="btn-brand" data-requiere-terminos="" href="ingresar.html?plan=tarantino#registro">Elegir este perfil</a>
-</article>
-</div>
-<div class="col">
-<article class="perfil perfil-negro">
-<span aria-hidden="true" class="perfil-num perfil-num-pink">04</span>
-<h2 class="h2">Madonna</h2>
-<p class="perfil-monto"><b>$15.000</b> / mes</p>
-<p>Como la reina indiscutida exige su nombre en marquesina grande, desbloqueas tu crédito oficial como Socio Patrocinador en la web.</p>
-<ul class="perfil-beneficios">
-<li>Todo lo incluido en los niveles anteriores.</li>
-<li><b>Opción de visibilidad:</b> crédito permanente como «Socio patrocinador» en la web (público o anónimo).</li>
-</ul>
-<a class="btn-pink" data-requiere-terminos="" href="ingresar.html?plan=madonna#registro">Elegir este perfil</a>
-</article>
-</div>
-<div class="col">
-<article class="perfil perfil-papel">
-<span aria-hidden="true" class="perfil-num perfil-num-lime">05</span>
-<h2 class="h2">Pedro Pascal</h2>
-<p class="perfil-monto"><b>$30.000</b> / mes</p>
-<p>El favorito de todos que quieres tener en casa, te envía la revista impresa semestral con dedicatoria directo a tu puerta.</p>
-<ul class="perfil-beneficios">
-<li>Todo lo incluido en los niveles anteriores.</li>
-<li><b>Edición impresa semestral:</b> envío directo a tu domicilio del número de la revista impresa semestral de colección, con dedicatoria especial del equipo.</li>
-</ul>
-<a class="btn-brand" data-requiere-terminos="" href="ingresar.html?plan=pascal#registro">Elegir este perfil</a>
-</article>
-</div>
-</div>
-<!-- Aporte único: no cambia el perfil ni habilita beneficios. Es una operación distinta de la suscripción -->
-<div class="mecenazgo mt-5">
-<h2>Quiero hacer un aporte único</h2>
-<form action="aporte-gracias.html">
-<div aria-label="Monto del aporte" class="filtros" data-aporte-montos="" role="group">
-<button aria-pressed="false" type="button">$3.000</button>
-<button aria-pressed="true" class="is-active" type="button">$5.000</button>
-<button aria-pressed="false" type="button">$10.000</button>
-<button aria-pressed="false" type="button">$20.000</button>
-</div>
+<div class="col-12 col-lg-5">
+<form action="newsletter-confirmar.html">
 <div class="form-fila">
-<label class="visually-hidden" for="aporte-otro">Otro monto</label>
-<input id="aporte-otro" min="1000" placeholder="Otro monto" step="500" type="number"/>
-<button class="btn-brand" type="submit">Aportar</button>
+<label class="visually-hidden" for="newsletter-mail">Tu correo</label>
+<input id="newsletter-mail" placeholder="tu@correo.cl" required="" type="email"/>
+<button class="btn-dark" type="submit">Suscribirme gratis</button>
 </div>
-<p class="entry-info">Un aporte único no cambia tu perfil ni habilita beneficios de suscripción.</p>
+<div class="form-check mt-2 mb-0">
+<input class="form-check-input" id="newsletter-terminos" required="" type="checkbox"/>
+<label class="form-check-label" for="newsletter-terminos">Acepto los <a class="text-reset text-decoration-underline" href="condiciones-suscripcion.html">términos y condiciones</a> y la <a class="text-reset text-decoration-underline" href="privacidad.html">política de privacidad</a>.</label>
+</div>
 </form>
 </div>
-<div class="mecenazgo mt-5">
-<h2>¿Eres empresa o buscas un mecenazgo mayor?</h2>
-<p class="lead">Si tu organización quiere aportar mediante la Ley de Donaciones Culturales o estás pensando en una alianza estratégica a largo plazo, no rellenes formularios fríos. Habla directo con alguien de nuestro equipo.</p>
-<!-- Completar con el correo definitivo de alianzas -->
-<a class="btn-hazte" href="mailto:alianzas@anomala.org?subject=Alianza%20o%20mecenazgo">Agendar una reunión / Escríbenos aquí</a>
 </div>
-<p class="entry-info mt-4"><span>¿Ya tienes cuenta? <a href="ingresar.html">Inicia sesión</a></span> <a href="condiciones-suscripcion.html">Condiciones de suscripción</a></p>
+</div>
 </div>
 </section>
 <!-- FOOTER (footer.php) -->
@@ -213,7 +145,6 @@
 <ul class="tematicas">
 <li><a href="quienes-somos.html">Quiénes somos</a></li>
 <li><a href="suscripciones.html">Hazte Anómala</a></li>
-
 <li><a href="mi-cuenta.html">Mi cuenta</a></li>
 <li><a href="contacto.html">Contacto</a></li>
 </ul>
